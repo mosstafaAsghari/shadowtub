@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ShadowTube | شادوینگ و یادگیری زبان با یوتیوب</title>
+  
+  <meta name="theme-color" content="#14b8a6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ShadowTube">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+            en: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+            },
+            accent: {
+              500: '#6366f1',
+              600: '#4f46e5',
+            },
+            dark: {
+              900: '#0b0f19',
+              850: '#111827',
+              800: '#1e293b',
+              750: '#26334d',
+              700: '#334155',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+/* Custom Scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(51, 65, 85, 0.8);
+  border-radius: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 184, 166, 0.6);
+}
+
+/* Kbd tag */
+.kbd {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-family: 'Plus Jakarta Sans', monospace;
+  font-weight: 700;
+  font-size: 11px;
+  color: #38bdf8;
+  box-shadow: 0 2px 0 #0f172a;
+}
+
+/* Animations */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-scale-in {
+  animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* CRITICAL FIX FOR ENGLISH WORD ORDER: STRICT LTR */
+#active-en-container {
+  direction: ltr !important;
+  text-align: left !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+}
+
+/* Word Clickable in Subtitle */
+.interactive-word {
+  display: inline-block;
+  padding: 1px 4px;
+  margin: 1px 1px;
+  border-radius: 6px;
+  cursor: pointer;
+  direction: ltr !important;
+  text-align: left !important;
+  transition: all 0.15s ease;
+  position: relative;
+}
+.interactive-word:hover {
+  background-color: rgba(20, 184, 166, 0.25);
+  color: #2dd4bf;
+  transform: translateY(-1px);
+}
+.interactive-word.active-spoken {
+  background-color: rgba(99, 102, 241, 0.35);
+  color: #a5b4fc;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+}
+
+/* Subtitle View Modes */
+.sub-mode-btn.active {
+  background-color: #14b8a6;
+  color: #042f2e;
+  font-weight: 700;
+}
+.sub-mode-btn:not(.active) {
+  color: #94a3b8;
+}
+.sub-mode-btn:not(.active):hover {
+  color: #f1f5f9;
+  background-color: rgba(51, 65, 85, 0.5);
+}
+
+/* Step pills */
+.step-pill {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #94a3b8;
+  transition: all 0.15s ease;
+}
+.step-pill.active {
+  background: rgba(20, 184, 166, 0.2);
+  border-color: #14b8a6;
+  color: #2dd4bf;
+  font-weight: 700;
+}
+
+/* Blur mode for active text */
+.blur-active-text {
+  filter: blur(8px);
+  user-select: none;
+  transition: filter 0.3s ease;
+}
+.blur-active-text:hover {
+  filter: blur(0px);
+}
+
+/* Transcript Card Items */
+.transcript-card {
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+.transcript-card:hover {
+  background-color: rgba(30, 41, 59, 0.9);
+  border-color: rgba(51, 65, 85, 0.8);
+}
+.transcript-card.active {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.15), rgba(99, 102, 241, 0.1));
+  border-color: rgba(20, 184, 166, 0.5);
+  box-shadow: 0 4px 15px -3px rgba(20, 184, 166, 0.15);
+}
+.transcript-card.completed {
+  border-right: 3px solid #10b981;
+}
+
+.transcript-en-text {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* Curated Card Hover */
+.curated-card {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.curated-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(20, 184, 166, 0.4);
+}
+
+/* Wordbook tab active */
+.wordbook-tab-btn.active {
+  background: #14b8a6;
+  color: #042f2e;
+  font-weight: 700;
+}
+.wordbook-tab-btn:not(.active) {
+  color: #94a3b8;
+}
+
+/* Speech recognition feedback */
+.stt-word-correct {
+  color: #34d399;
+  font-weight: 600;
+  padding: 0 2px;
+}
+.stt-word-missed {
+  color: #f87171;
+  text-decoration: line-through;
+  padding: 0 2px;
+}
+.stt-word-extra {
+  color: #fbbf24;
+  font-style: italic;
+  padding: 0 2px;
+}
+
+/* Mobile Specific */
+@media (max-width: 768px) {
+  .interactive-word {
+    padding: 2px 4px;
+    margin: 2px 1px;
+    font-size: 1.05rem;
+  }
+  
+  .ctrl-btn {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+  
+  #transcript-list-container {
+    max-height: 380px;
+  }
+  
+  .step-pill {
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+}
+
+</style>
+</head>
+<body class="bg-dark-900 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-brand-500 selection:text-white">
+
+  <!-- TOP HEADER NAVBAR -->
+  <header class="border-b border-slate-800/80 bg-dark-850/90 backdrop-blur-md sticky top-0 z-40 px-3 sm:px-4 lg:px-8 py-2.5 sm:py-3 transition-all">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-brand-500/20 text-white font-black text-lg sm:text-xl">
+          <i class="fa-solid fa-microphone-lines"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-lg sm:text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-indigo-300 to-purple-400 font-en">ShadowTube</span>
+            <span class="text-[10px] sm:text-xs bg-brand-500/10 text-brand-400 border border-brand-500/30 px-1.5 py-0.2 rounded-full font-medium">Pro</span>
+          </div>
+          <p class="text-[10px] sm:text-[11px] text-slate-400">سامانه شادوینگ و تقویت مکالمه انگلیسی با یوتیوب</p>
+        </div>
+      </div>
+
+      <!-- Center / URL Input Bar -->
+      <div class="w-full sm:flex-1 max-w-2xl min-w-[260px] order-3 sm:order-2">
+        <form id="yt-form" class="relative flex items-center">
+          <div class="absolute right-3 text-slate-400 pointer-events-none text-sm">
+            <i class="fa-brands fa-youtube text-red-500 text-base"></i>
+          </div>
+          <input 
+            type="text" 
+            id="yt-url-input" 
+            dir="ltr"
+            placeholder="لینک ویدیو یا شناسه یوتیوب را وارد کنید..."
+            class="w-full bg-dark-800/90 border border-slate-700/80 rounded-xl py-2 pr-9 pl-24 text-xs sm:text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all font-en"
+            value="https://www.youtube.com/watch?v=UF8uR6Z6KLc"
+          />
+          <button 
+            type="submit" 
+            id="btn-load-video"
+            class="absolute left-1 bg-gradient-to-r from-brand-500 to-accent-600 hover:from-brand-600 hover:to-accent-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-md transition-all flex items-center gap-1 active:scale-95">
+            <i class="fa-solid fa-cloud-arrow-down text-xs"></i>
+            <span>بارگذاری</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Top Actions: Install, Curated, Wordbook, Guide -->
+      <div class="flex items-center gap-1.5 sm:gap-2 order-2 sm:order-3">
+        <!-- Install App -->
+        <button id="btn-open-install" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-slate-950 font-bold px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1 shadow-md transition-all active:scale-95">
+          <i class="fa-solid fa-mobile-screen-button text-xs"></i>
+          <span class="inline">نصب روی گوشی</span>
+        </button>
+
+        <!-- Curated Lessons -->
+        <button id="btn-open-curated" class="header-btn bg-dark-800 hover:bg-dark-750 text-slate-200 border border-slate-700 px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1 transition-all">
+          <i class="fa-solid fa-film text-indigo-400"></i>
+          <span class="hidden md:inline">ویدیوهای آماده</span>
+        </button>
+
+        <!-- Vocabulary Wordbook -->
+        <button id="btn-open-wordbook" class="header-btn relative bg-dark-800 hover:bg-dark-750 text-slate-200 border border-slate-700 px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1 transition-all">
+          <i class="fa-solid fa-bookmark text-amber-400"></i>
+          <span class="hidden md:inline">لغات من</span>
+          <span id="wordbook-badge" class="bg-amber-500 text-slate-950 font-bold text-[10px] px-1 py-0.2 rounded-full hidden">0</span>
+        </button>
+
+        <!-- Shadowing Method Guide -->
+        <button id="btn-open-guide" class="header-btn bg-dark-800 hover:bg-dark-750 text-slate-200 border border-slate-700 px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1 transition-all">
+          <i class="fa-solid fa-graduation-cap text-teal-400"></i>
+          <span class="hidden lg:inline">راهنما</span>
+        </button>
+
+        <!-- Keyboard Shortcuts -->
+        <button id="btn-open-shortcuts" title="کلیدهای میانبر" class="w-8 h-8 rounded-lg bg-dark-800 hover:bg-dark-750 border border-slate-700 flex items-center justify-center text-slate-300 text-xs hidden sm:flex">
+          <i class="fa-solid fa-keyboard"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- QUICK STATS BAR -->
+  <div class="bg-dark-850/60 border-b border-slate-800 px-3 sm:px-4 py-1.5 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 sm:gap-4 flex-wrap text-[11px] sm:text-xs">
+        <span class="flex items-center gap-1 text-slate-300">
+          <i class="fa-solid fa-fire text-orange-500 animate-pulse"></i>
+          <span>جملات تمرین شده: <strong id="stat-practiced" class="text-teal-400 font-en font-bold">0</strong></span>
+        </span>
+        <span class="text-slate-700">|</span>
+        <span class="flex items-center gap-1 text-slate-300">
+          <i class="fa-solid fa-chart-line text-brand-400"></i>
+          <span>تطابق تلفظ: <strong id="stat-accuracy" class="text-indigo-400 font-en font-bold">0%</strong></span>
+        </span>
+        <span class="text-slate-700">|</span>
+        <span class="flex items-center gap-1 text-slate-300">
+          <i class="fa-solid fa-stopwatch text-purple-400"></i>
+          <span>زمان تمرین: <strong id="stat-timer" class="text-slate-200 font-en font-bold">00:00</strong></span>
+        </span>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-2 text-slate-400">
+        <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+        <span class="text-[11px]">نکته: برای شنیدن معنی و تلفظ هر کلمه، کافیست روی آن کلیک کنید.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+    
+    <!-- LEFT PANEL: PLAYER & SHADOWING STUDIO (7 Columns on large screens) -->
+    <section class="lg:col-span-7 flex flex-col gap-4">
+      
+      <!-- Video Information Header -->
+      <div class="bg-dark-850 border border-slate-800 rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-3 shadow-lg">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 flex items-center justify-center flex-shrink-0">
+            <i class="fa-brands fa-youtube text-lg"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 id="video-title" class="text-xs sm:text-base font-bold text-slate-100 truncate" title="Steve Jobs Stanford Commencement Address">
+              Steve Jobs' 2005 Stanford Commencement Address
+            </h1>
+            <p id="video-author" class="text-[11px] sm:text-xs text-slate-400 truncate">
+              انگیزشی و تقویت گفتار انگلیسی
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button id="btn-custom-srt" class="px-2 py-1.5 rounded-lg bg-dark-800 hover:bg-dark-750 text-slate-300 border border-slate-700 text-xs flex items-center gap-1 transition-all" title="ورود زیرنویس دستی یا فایل SRT">
+            <i class="fa-solid fa-file-lines text-amber-400"></i>
+            <span class="hidden sm:inline">زیرنویس دستی</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Video Player Container (16:9 Aspect Ratio) -->
+      <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-slate-800/90 group">
+        <div id="youtube-player" class="w-full h-full"></div>
+      </div>
+
+      <!-- ACTIVE SENTENCE DISPLAY (HERO SHADOWING CARD) -->
+      <div class="bg-gradient-to-b from-dark-850 to-dark-800 border border-brand-500/20 rounded-2xl p-4 sm:p-5 shadow-xl relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-32 h-32 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-32 h-32 bg-accent-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Top bar of active card: Sentence index, Timestamp, Subtitle mode switch -->
+        <div class="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5 mb-3 text-xs text-slate-400">
+          <div class="flex items-center gap-2">
+            <span class="bg-dark-750 text-teal-300 px-2 py-0.5 rounded-md font-en font-semibold text-xs border border-teal-500/30">
+              #<span id="active-sentence-num">1</span> / <span id="total-sentence-num">46</span>
+            </span>
+            <span id="active-time-badge" class="font-en text-slate-400 flex items-center gap-1 text-[11px]">
+              <i class="fa-regular fa-clock text-[10px]"></i>
+              <span id="active-time-text">00:22 - 00:28</span>
+            </span>
+          </div>
+
+          <!-- Subtitle Visibility Switcher -->
+          <div class="flex items-center gap-0.5 bg-dark-900/80 p-0.5 rounded-lg border border-slate-700/60">
+            <button class="sub-mode-btn active px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-medium transition-all" data-mode="dual" title="زیرنویس انگلیسی و فارسی">دوزبانه</button>
+            <button class="sub-mode-btn px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-medium transition-all" data-mode="en" title="فقط انگلیسی">انگلیسی</button>
+            <button class="sub-mode-btn px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-medium transition-all" data-mode="fa" title="فقط فارسی">فارسی</button>
+            <button class="sub-mode-btn px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-medium transition-all" data-mode="blur" title="حالت تمرین شنیداری (متن تار شده)">تار/شنیداری</button>
+          </div>
+        </div>
+
+        <!-- English Active Text (Interactive Words) -->
+        <div id="active-en-container" class="my-2 min-h-[50px] flex flex-wrap items-center gap-1 text-base sm:text-xl md:text-2xl font-en font-bold leading-relaxed text-slate-100 select-none">
+          <!-- Populated instantly by JS -->
+        </div>
+
+        <!-- Persian Translation Subtitle -->
+        <div id="active-fa-container" class="mt-2 pt-2 border-t border-slate-800/60 text-xs sm:text-base text-teal-300/90 font-medium leading-relaxed">
+          <!-- Populated instantly by JS -->
+        </div>
+
+        <!-- Step Indicator for current sentence -->
+        <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            <span class="text-[10px] text-slate-400 hidden sm:inline">مراحل:</span>
+            <div class="flex items-center gap-1">
+              <button class="step-pill active" data-step="1">۱. گوش دادن</button>
+              <button class="step-pill" data-step="2">۲. همخوانی</button>
+              <button class="step-pill" data-step="3">۳. بدون متن</button>
+              <button class="step-pill" data-step="4">۴. ضبط</button>
+            </div>
+          </div>
+
+          <button id="btn-mark-completed" class="flex items-center gap-1 text-slate-400 hover:text-teal-300 text-xs transition-all flex-shrink-0">
+            <i class="fa-regular fa-circle-check text-sm"></i>
+            <span>تکمیل</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SHADOWING CONTROLLER DECK -->
+      <div class="bg-dark-850 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-lg flex flex-col gap-3">
+        
+        <!-- Primary Navigation Controls -->
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <button id="btn-prev-sentence" class="ctrl-btn bg-dark-800 hover:bg-dark-750 border border-slate-700 text-slate-200 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all active:scale-95 flex items-center gap-1" title="جمله قبلی (A یا دکمه چپ)">
+              <i class="fa-solid fa-forward-step"></i>
+              <span class="hidden sm:inline">قبلی</span>
+            </button>
+
+            <button id="btn-replay-sentence" class="ctrl-btn bg-gradient-to-r from-teal-500 to-indigo-600 hover:from-teal-600 hover:to-indigo-700 text-white font-bold px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-teal-500/20 transition-all active:scale-95 flex items-center gap-1.5" title="پخش / تکرار مجدد جمله (Space یا R)">
+              <i class="fa-solid fa-rotate-left text-sm sm:text-base"></i>
+              <span>تکرار این جمله</span>
+            </button>
+
+            <button id="btn-next-sentence" class="ctrl-btn bg-dark-800 hover:bg-dark-750 border border-slate-700 text-slate-200 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all active:scale-95 flex items-center gap-1" title="جمله بعدی (D یا دکمه راست)">
+              <span class="hidden sm:inline">بعدی</span>
+              <i class="fa-solid fa-backward-step"></i>
+            </button>
+          </div>
+
+          <!-- Playback Speed Control -->
+          <div class="flex items-center gap-1.5 bg-dark-900/90 px-2 py-1 rounded-xl border border-slate-700/60 text-xs">
+            <span class="text-slate-400 flex items-center gap-1 text-[11px]">
+              <i class="fa-solid fa-gauge-high text-brand-400"></i>
+              سرعت:
+            </span>
+            <select id="speed-select" class="bg-dark-800 text-slate-200 border border-slate-700 rounded-lg px-1.5 py-0.5 font-en text-xs font-semibold cursor-pointer">
+              <option value="0.5">0.5x</option>
+              <option value="0.75">0.75x</option>
+              <option value="0.9">0.9x</option>
+              <option value="1.0" selected>1.0x</option>
+              <option value="1.25">1.25x</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Loop & Pause Interval Settings -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-800 text-xs">
+          
+          <div class="flex items-center justify-between bg-dark-800/80 p-2 rounded-xl border border-slate-750">
+            <div class="flex items-center gap-1.5 text-[11px]">
+              <i class="fa-solid fa-repeat text-indigo-400"></i>
+              <span>تکرار خودکار جمله:</span>
+            </div>
+            <select id="loop-count-select" class="bg-dark-750 text-slate-200 border border-slate-700 rounded-lg px-1.5 py-0.5 text-xs focus:outline-none cursor-pointer">
+              <option value="0">خاموش (یکبار)</option>
+              <option value="1">۲ بار تکرار</option>
+              <option value="2">۳ بار تکرار</option>
+              <option value="4">۵ بار تکرار</option>
+              <option value="999">تکرار نامحدود (Loop)</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between bg-dark-800/80 p-2 rounded-xl border border-slate-750">
+            <div class="flex items-center gap-1.5 text-[11px]">
+              <i class="fa-solid fa-pause text-amber-400"></i>
+              <span>مکث گفتاری (زمان تکرار شما):</span>
+            </div>
+            <select id="pause-delay-select" class="bg-dark-750 text-slate-200 border border-slate-700 rounded-lg px-1.5 py-0.5 text-xs focus:outline-none cursor-pointer">
+              <option value="0">بدون مکث</option>
+              <option value="1">۱ ثانیه</option>
+              <option value="2" selected>۲ ثانیه</option>
+              <option value="3">۳ ثانیه</option>
+              <option value="auto">هوشمند (طول جمله)</option>
+            </select>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- VOICE RECORDING STUDIO & AI ACCURACY EVALUATION -->
+      <div class="bg-dark-850 border border-indigo-500/30 rounded-2xl p-3 sm:p-5 shadow-xl flex flex-col gap-3 relative overflow-hidden">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/30 text-indigo-400 flex items-center justify-center">
+              <i class="fa-solid fa-microphone-lines"></i>
+            </div>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-slate-200">استودیو ضبط صدا و سنجش تلفظ</h3>
+              <p class="text-[10px] sm:text-[11px] text-slate-400">صدای خود را حین شادوینگ ضبط کنید و با گوینده اصلی مقایسه کنید</p>
+            </div>
+          </div>
+
+          <div id="accuracy-badge-box" class="hidden items-center gap-1.5 bg-dark-800 px-2.5 py-1 rounded-xl border border-slate-700">
+            <span class="text-[11px] text-slate-400">تطابق تلفظ:</span>
+            <span id="accuracy-score-text" class="text-xs sm:text-sm font-bold text-emerald-400 font-en">92%</span>
+          </div>
+        </div>
+
+        <!-- Recording & Waveform Zone -->
+        <div class="bg-dark-900/80 rounded-xl p-2.5 sm:p-3 border border-slate-800 flex flex-col gap-2.5">
+          
+          <div class="h-10 sm:h-12 w-full bg-dark-950/80 rounded-lg overflow-hidden relative flex items-center justify-center">
+            <canvas id="waveform-canvas" class="w-full h-full"></canvas>
+            <span id="waveform-placeholder" class="text-[10px] sm:text-[11px] text-slate-500 absolute pointer-events-none text-center px-2">
+              روی دکمه قرمز کلیک کنید و جمله را تکرار کنید
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between flex-wrap gap-2 pt-1">
+            <button id="btn-record-voice" class="bg-red-500/90 hover:bg-red-600 text-white font-bold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-md shadow-red-500/20 active:scale-95">
+              <i class="fa-solid fa-microphone text-xs sm:text-sm"></i>
+              <span id="record-btn-text">شروع ضبط صدا (M)</span>
+            </button>
+
+            <div id="recording-playback-group" class="hidden items-center gap-1.5">
+              <button id="btn-play-user-recording" class="bg-dark-800 hover:bg-dark-750 border border-slate-700 text-indigo-300 px-2.5 py-1 rounded-lg text-xs flex items-center gap-1 transition-all">
+                <i class="fa-solid fa-play text-[9px]"></i>
+                <span>صدای من</span>
+              </button>
+
+              <button id="btn-play-side-by-side" class="bg-dark-800 hover:bg-dark-750 border border-slate-700 text-teal-300 px-2.5 py-1 rounded-lg text-xs flex items-center gap-1 transition-all" title="پخش همزمان صدای شما و گوینده">
+                <i class="fa-solid fa-headphones text-[9px]"></i>
+                <span>مقایسه همزمان</span>
+              </button>
+
+              <button id="btn-download-recording" class="w-7 h-7 rounded-lg bg-dark-800 hover:bg-dark-750 border border-slate-700 text-slate-400 flex items-center justify-center text-xs" title="دانلود فایل صوتی">
+                <i class="fa-solid fa-download"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="stt-feedback-box" class="hidden bg-dark-850 p-2.5 rounded-lg border border-slate-750 text-xs">
+            <div class="text-[10px] text-slate-400 mb-1 flex items-center justify-between">
+              <span>آنچه شما گفتید:</span>
+              <span id="stt-status-text" class="text-teal-400">تحلیل گفتار انجام شد</span>
+            </div>
+            <div id="stt-recognized-words" class="font-en text-xs sm:text-sm leading-relaxed text-slate-200"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RIGHT PANEL: INTERACTIVE TRANSCRIPT & LESSON NAVIGATOR (5 Columns) -->
+    <section class="lg:col-span-5 flex flex-col gap-4">
+      
+      <div class="bg-dark-850 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-xl flex-1 flex flex-col min-h-[500px] max-h-[calc(100vh-140px)]">
+        
+        <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5 mb-2.5">
+          <div class="flex items-center gap-1.5">
+            <i class="fa-solid fa-closed-captioning text-teal-400 text-sm"></i>
+            <h2 class="text-xs sm:text-sm font-bold text-slate-200">متن و زیرنویس هوشمند</h2>
+          </div>
+
+          <button id="btn-toggle-autoscroll" class="flex items-center gap-1 text-[11px] text-slate-400 hover:text-teal-300 transition-all" title="اسکرول خودکار به جمله در حال پخش">
+            <i class="fa-solid fa-lock text-teal-400 text-[10px]" id="autoscroll-icon"></i>
+            <span>پیمایش هوشمند</span>
+          </button>
+        </div>
+
+        <div class="relative mb-2.5">
+          <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-slate-500 text-xs"></i>
+          <input 
+            type="text" 
+            id="transcript-search-input" 
+            placeholder="جستجو در بین جملات ویدیو..." 
+            class="w-full bg-dark-900 border border-slate-800 rounded-xl py-1.5 pr-8 pl-3 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-all"
+          />
+        </div>
+
+        <div class="flex items-center justify-between gap-2 mb-2 px-1 text-[11px] text-slate-400">
+          <div class="flex items-center gap-2">
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="radio" name="transcript-group-mode" value="smart" checked class="accent-brand-500">
+              <span>جمله‌بندی هوشمند</span>
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="radio" name="transcript-group-mode" value="raw" class="accent-brand-500">
+              <span>خط به خط</span>
+            </label>
+          </div>
+          <span id="filtered-count-badge" class="text-[10px] text-slate-500">46 جمله</span>
+        </div>
+
+        <div id="transcript-list-container" class="flex-1 overflow-y-auto pr-1 space-y-2 custom-scrollbar min-h-0">
+          <!-- Injected dynamically by JS -->
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- INSTALL MODAL -->
+  <div id="install-modal" class="fixed inset-0 bg-dark-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-dark-850 border border-slate-700 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative animate-scale-in">
+      <button id="btn-close-install" class="absolute top-4 left-4 w-7 h-7 rounded-lg bg-dark-800 hover:bg-dark-750 text-slate-400 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-500 to-indigo-600 flex items-center justify-center text-white text-2xl shadow-lg">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-100">نصب برنامه روی گوشی</h3>
+          <p class="text-xs text-slate-400">افزودن به صفحه اصلی بدون نیاز به دانلود از استور</p>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+        <div class="bg-dark-900 border border-slate-800 rounded-xl p-3">
+          <div class="flex items-center gap-1.5 font-bold text-teal-300 mb-1.5">
+            <i class="fa-brands fa-apple text-base"></i>
+            <span>در آیفون (Safari):</span>
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-300 text-[11px]">
+            <li>دکمه <strong class="text-white">Share</strong> (مربع با فلش رو به بالا در پایین سافاری) را بزنید.</li>
+            <li>گزینه <strong class="text-teal-300">Add to Home Screen (افزودن به صفحه اصلی)</strong> را انتخاب کنید.</li>
+            <li>روی <strong class="text-white">Add</strong> بزنید.</li>
+          </ol>
+        </div>
+
+        <div class="bg-dark-900 border border-slate-800 rounded-xl p-3">
+          <div class="flex items-center gap-1.5 font-bold text-indigo-300 mb-1.5">
+            <i class="fa-brands fa-android text-base"></i>
+            <span>در اندروید (Chrome):</span>
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-300 text-[11px]">
+            <li>روی منوی <strong class="text-white">۳ نقطه بالا</strong> کروم بزنید.</li>
+            <li>گزینه <strong class="text-indigo-300">Add to Home screen</strong> را لمس کنید.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP INTERACTIVE DICTIONARY CARD -->
+  <div id="dict-modal" class="fixed inset-0 bg-dark-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-dark-850 border border-slate-700/80 rounded-2xl max-w-md w-full p-5 shadow-2xl relative animate-scale-in">
+      <button id="btn-close-dict" class="absolute top-4 left-4 w-7 h-7 rounded-lg bg-dark-800 hover:bg-dark-750 text-slate-400 flex items-center justify-center transition-all">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 id="dict-word-text" class="text-2xl font-bold font-en text-white capitalize">honored</h3>
+            <span id="dict-part-of-speech" class="text-[11px] bg-brand-500/10 text-brand-400 border border-brand-500/20 px-2 py-0.5 rounded-full font-en">verb</span>
+          </div>
+          <p id="dict-phonetic-text" class="text-sm font-en text-slate-400 mt-0.5">/ˈɑː.nɚd/</p>
+        </div>
+
+        <button id="btn-dict-speak-audio" class="w-9 h-9 rounded-xl bg-brand-500/20 border border-brand-500/30 hover:bg-brand-500/30 text-brand-300 flex items-center justify-center transition-all" title="شنیدن تلفظ کلمه">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+      </div>
+
+      <div class="bg-gradient-to-r from-teal-950/60 to-dark-800 border border-teal-500/30 rounded-xl p-3 mb-3">
+        <span class="text-[11px] text-teal-400 block mb-0.5 font-medium">معنی فارسی:</span>
+        <p id="dict-persian-meaning" class="text-base font-bold text-slate-100">مفتخر، سرافراز، تجلیل شده</p>
+      </div>
+
+      <div class="space-y-2 mb-4 max-h-48 overflow-y-auto custom-scrollbar">
+        <span class="text-[11px] text-slate-400 block font-medium">تعریف و مثال‌های انگلیسی:</span>
+        <div id="dict-definitions-list" class="space-y-2 text-xs font-en"></div>
+      </div>
+
+      <button id="btn-dict-add-wordbook" class="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-slate-950 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition-all active:scale-98">
+        <i class="fa-solid fa-bookmark text-sm"></i>
+        <span id="dict-save-btn-text">افزودن به لغت‌نامه من (فلش‌کارت)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CURATED VIDEOS MODAL -->
+  <div id="curated-modal" class="fixed inset-0 bg-dark-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-dark-850 border border-slate-700 rounded-2xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl flex flex-col max-h-[85vh] animate-scale-in">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-film text-indigo-400 text-lg"></i>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-100">ویدیوهای برگزیده آموزشی برای شادوینگ</h3>
+            <p class="text-[11px] sm:text-xs text-slate-400">مجموعه بهترین سخنرانی‌ها و ویدیوهای استاندارد با زیرنویس دقیق</p>
+          </div>
+        </div>
+        <button id="btn-close-curated" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-dark-800 hover:bg-dark-750 text-slate-400 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-3 text-xs">
+        <button class="curated-cat-btn active bg-brand-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg" data-cat="all">همه ویدیوها</button>
+        <button class="curated-cat-btn bg-dark-800 text-slate-300 hover:bg-dark-750 px-3 py-1.5 rounded-lg" data-cat="Beginner">سطح مبتدی / کوتاه</button>
+        <button class="curated-cat-btn bg-dark-800 text-slate-300 hover:bg-dark-750 px-3 py-1.5 rounded-lg" data-cat="Intermediate">سطح متوسط</button>
+        <button class="curated-cat-btn bg-dark-800 text-slate-300 hover:bg-dark-750 px-3 py-1.5 rounded-lg" data-cat="British">لهجه بریتیش</button>
+      </div>
+
+      <div id="curated-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 overflow-y-auto custom-scrollbar pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- MY WORDBOOK & FLASHCARDS MODAL -->
+  <div id="wordbook-modal" class="fixed inset-0 bg-dark-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-dark-850 border border-slate-700 rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl flex flex-col max-h-[85vh] animate-scale-in">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-bookmark text-amber-400 text-lg"></i>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-100">لغت‌نامه و فلش‌کارت‌های ذخیره شده</h3>
+            <p class="text-[11px] sm:text-xs text-slate-400">کلمات ذخیره‌شده همراه با تلفظ و مثال</p>
+          </div>
+        </div>
+        <button id="btn-close-wordbook" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-dark-800 hover:bg-dark-750 text-slate-400 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-1.5 bg-dark-900 p-1 rounded-xl border border-slate-800 text-xs">
+          <button id="tab-wordbook-list" class="wordbook-tab-btn active px-2.5 sm:px-3 py-1 rounded-lg font-medium">فهرست لغات (<span id="wb-count-badge">0</span>)</button>
+          <button id="tab-wordbook-flashcards" class="wordbook-tab-btn px-2.5 sm:px-3 py-1 rounded-lg font-medium">تمرین فلش‌کارت</button>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button id="btn-export-words" class="px-2 py-1 rounded-lg bg-dark-800 hover:bg-dark-750 text-slate-300 border border-slate-700 text-xs flex items-center gap-1">
+            <i class="fa-solid fa-file-export text-teal-400"></i>
+            <span>CSV</span>
+          </button>
+          <button id="btn-clear-words" class="px-2 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 text-xs flex items-center gap-1">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="wordbook-list-view" class="flex-1 overflow-y-auto custom-scrollbar pr-1 space-y-2"></div>
+
+      <div id="wordbook-quiz-view" class="hidden flex-1 flex flex-col items-center justify-center py-4">
+        <div id="flashcard-box" class="w-full max-w-md aspect-[4/3] bg-gradient-to-br from-dark-800 to-dark-750 border-2 border-amber-500/40 rounded-3xl p-5 shadow-2xl flex flex-col items-center justify-center text-center cursor-pointer transition-transform duration-500 relative group">
+          <span class="text-[10px] text-amber-400 absolute top-4 font-medium">برای دیدن معنی کلیک کنید ↻</span>
+          <h2 id="fc-word" class="text-2xl sm:text-3xl font-black font-en text-white mb-1.5">commencement</h2>
+          <p id="fc-phonetic" class="text-xs sm:text-sm font-en text-slate-400 mb-3">/kəˈmɛns.mənt/</p>
+          <div id="fc-back-meaning" class="hidden mt-2 pt-3 border-t border-slate-700/80 w-full animate-fade-in">
+            <p id="fc-persian" class="text-base sm:text-lg font-bold text-teal-300 mb-1.5">جشن فارغ‌التحصیلی، آغاز</p>
+            <p id="fc-def" class="text-xs text-slate-400 font-en italic">A ceremony at which academic degrees are conferred.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 mt-4">
+          <button id="btn-fc-prev" class="px-3.5 py-1.5 rounded-xl bg-dark-800 hover:bg-dark-750 text-slate-200 border border-slate-700 text-xs">قبلی</button>
+          <button id="btn-fc-speak" class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs"><i class="fa-solid fa-volume-high"></i></button>
+          <button id="btn-fc-next" class="px-3.5 py-1.5 rounded-xl bg-brand-500 text-slate-950 font-bold text-xs">کلمه بعدی</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHADOWING METHOD GUIDE MODAL -->
+  <div id="guide-modal" class="fixed inset-0 bg-dark-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-dark-850 border border-slate-700 rounded-2xl max-w-3xl w-full p-4 sm:p-7 shadow-2xl flex flex-col max-h-[85vh] animate-scale-in">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-graduation-cap text-teal-400 text-xl"></i>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-100">راهنمای تکنیک شادوینگ (Shadowing Technique)</h3>
+            <p class="text-[11px] sm:text-xs text-slate-400">چگونه با این سامانه مانند افراد دوزبانه صحبت کنیم؟</p>
+          </div>
+        </div>
+        <button id="btn-close-guide" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-dark-800 hover:bg-dark-750 text-slate-400 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="overflow-y-auto custom-scrollbar pr-2 space-y-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="bg-dark-800/80 border border-teal-500/20 rounded-xl p-3.5">
+          <h4 class="font-bold text-teal-300 text-xs sm:text-sm mb-1">تکنیک شادوینگ چیست؟</h4>
+          <p class="text-xs sm:text-sm leading-relaxed">
+            شادوینگ (سایه زدن صوتی) قدرتمندترین روش برای تقویت گفتار (Speaking)، لهجه و درک شنیداری (Listening) است. در این تکنیک، شما گفتار گوینده اصلی را بلافاصله مانند یک سایه با همان ریتم، لحن و استرس تکرار می‌کنید.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-100 text-xs sm:text-sm">چهار گام طلایی برای شادوینگ:</h4>
+          <div class="bg-dark-900/90 border border-slate-800 p-3 rounded-xl flex gap-2.5 items-start">
+            <div class="w-6 h-6 rounded-lg bg-teal-500/20 text-teal-400 font-bold flex items-center justify-center flex-shrink-0 font-en text-xs">1</div>
+            <div>
+              <strong class="text-slate-100 block mb-0.5 text-xs">گام اول: گوش دادن و درک عمیق</strong>
+              <span class="text-[11px] sm:text-xs">جمله را با زیرنویس بشنوید و کلمات ناآشنا را بررسی کنید.</span>
+            </div>
+          </div>
+          <div class="bg-dark-900/90 border border-slate-800 p-3 rounded-xl flex gap-2.5 items-start">
+            <div class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-400 font-bold flex items-center justify-center flex-shrink-0 font-en text-xs">2</div>
+            <div>
+              <strong class="text-slate-100 block mb-0.5 text-xs">گام دوم: همخوانی همزمان با متن</strong>
+              <span class="text-[11px] sm:text-xs">دکمه «تکرار این جمله» را بزنید و همزمان با گوینده با صدای بلند تکرار کنید.</span>
+            </div>
+          </div>
+          <div class="bg-dark-900/90 border border-slate-800 p-3 rounded-xl flex gap-2.5 items-start">
+            <div class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center flex-shrink-0 font-en text-xs">3</div>
+            <div>
+              <strong class="text-slate-100 block mb-0.5 text-xs">گام سوم: شادوینگ بدون متن (Blind)</strong>
+              <span class="text-[11px] sm:text-xs">حالت را روی «تار/شنیداری» بگذارید و تنها با تکیه بر گوش خود جمله را بازگو کنید.</span>
+            </div>
+          </div>
+          <div class="bg-dark-900/90 border border-slate-800 p-3 rounded-xl flex gap-2.5 items-start">
+            <div class="w-6 h-6 rounded-lg bg-red-500/20 text-red-400 font-bold flex items-center justify-center flex-shrink-0 font-en text-xs">4</div>
+            <div>
+              <strong class="text-slate-100 block mb-0.5 text-xs">گام چهارم: ضبط صدا و مقایسه</strong>
+              <span class="text-[11px] sm:text-xs">صدای خود را ضبط کنید، با گوینده مقایسه کرده و نمره بالای ۸۵٪ بگیرید.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEYBOARD SHORTCUTS MODAL -->
+  <div id="shortcuts-modal" class="fixed inset-0 bg-dark-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-dark-850 border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl animate-scale-in">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-keyboard text-teal-400"></i>
+          <h3 class="text-sm font-bold text-slate-100">کلیدهای میانبر</h3>
+        </div>
+        <button id="btn-close-shortcuts" class="w-7 h-7 rounded-lg bg-dark-800 hover:bg-dark-750 text-slate-400 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2.5 text-xs">
+        <div class="flex items-center justify-between bg-dark-900 p-2 rounded-lg border border-slate-800">
+          <span class="text-slate-300">پخش / تکرار مجدد جمله جاری</span>
+          <kbd class="kbd">Space</kbd> یا <kbd class="kbd">R</kbd>
+        </div>
+        <div class="flex items-center justify-between bg-dark-900 p-2 rounded-lg border border-slate-800">
+          <span class="text-slate-300">جمله بعدی / قبلی</span>
+          <span><kbd class="kbd">D</kbd> / <kbd class="kbd">A</kbd></span>
+        </div>
+        <div class="flex items-center justify-between bg-dark-900 p-2 rounded-lg border border-slate-800">
+          <span class="text-slate-300">ضبط صدا</span>
+          <kbd class="kbd">M</kbd>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM SUBTITLE MODAL -->
+  <div id="custom-srt-modal" class="fixed inset-0 bg-dark-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-dark-850 border border-slate-700 rounded-2xl max-w-xl w-full p-5 shadow-2xl animate-scale-in">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-file-code text-amber-400"></i>
+          <h3 class="text-sm font-bold text-slate-100">بارگذاری زیرنویس دلخواه (SRT یا متن)</h3>
+        </div>
+        <button id="btn-close-custom-srt" class="w-7 h-7 rounded-lg bg-dark-800 hover:bg-dark-750 text-slate-400 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <textarea 
+        id="custom-srt-textarea" 
+        rows="8" 
+        dir="ltr"
+        placeholder="1&#10;00:00:05,000 --> 00:00:09,000&#10;Welcome to this English lesson.&#10;&#10;2&#10;00:00:09,500 --> 00:00:14,000&#10;Today we will practice shadowing together."
+        class="w-full bg-dark-900 border border-slate-800 rounded-xl p-3 text-xs font-en text-slate-200 focus:outline-none focus:border-brand-500 custom-scrollbar mb-3"></textarea>
+
+      <button id="btn-apply-custom-srt" class="w-full bg-gradient-to-r from-brand-500 to-indigo-600 hover:from-brand-600 hover:to-indigo-700 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition-all">
+        <i class="fa-solid fa-check"></i>
+        <span>اعمال زیرنویس</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-dark-800/95 border border-slate-700 text-slate-100 text-xs px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 z-50 pointer-events-none transition-all duration-300 opacity-0 transform translate-y-4">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-brand-400"></i>
+    <span id="toast-text">پیام</span>
+  </div>
+
+  <!-- YouTube IFrame API & Embedded Script -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+/**
+ * ShadowTube - Universal Hybrid Shadowing Engine
+ */
+
+// Embedded Database for 100% Offline / Local file:// & content:// compatibility
+const EMBEDDED_VIDEOS = {"8jPQjjsBbIc": {"videoId": "8jPQjjsBbIc", "language": "en", "isGenerated": false, "totalSentences": 5, "sentences": [{"start": 1.0, "end": 7.0, "duration": 6.0, "text": "The human voice: It's the instrument we all play. It's the most powerful sound in the world, probably.", "id": 1, "persian": "صدای انسان: این سازی است که همه ما می نوازیم. احتمالا قوی ترین صدای دنیاست."}, {"start": 8.0, "end": 15.0, "duration": 7.0, "text": "It's the only sound that can start a war or say 'I love you.' And yet many people have the experience that when they speak, people don't listen to them.", "id": 2, "persian": "این تنها صدایی است که می تواند جنگ را آغاز کند یا بگوید \"دوستت دارم\". و با این حال بسیاری از مردم این تجربه را دارند که وقتی صحبت می کنند، مردم به آنها گوش نمی دهند."}, {"start": 16.0, "end": 22.0, "duration": 6.0, "text": "Why is that? How can we speak powerfully to make change in the world?", "id": 3, "persian": "چرا اینطور است؟ چگونه می توانیم قدرتمندانه صحبت کنیم تا در جهان تغییر ایجاد کنیم؟"}, {"start": 23.0, "end": 30.0, "duration": 7.0, "text": "I'd like to suggest that there are seven deadly sins of speaking that we need to avoid: Gossip, Judging, Negativity, Complaining, Excuses, Lying, and Dogmatism.", "id": 4, "persian": "من می خواهم پیشنهاد کنم که صحبت کردن هفت گناه کشنده دارد که باید از آنها اجتناب کنیم: شایعات، قضاوت، منفی نگری، شکایت، بهانه گیری، دروغ گویی و جزم گرایی."}, {"start": 31.0, "end": 38.0, "duration": 7.0, "text": "Instead, we should stand on four powerful cornerstones: Honesty, Authenticity, Integrity, and Love — which spells HAIL.", "id": 5, "persian": "در عوض، ما باید بر روی چهار سنگ بنای قدرتمند بایستیم: صداقت، اصالت، صداقت، و عشق - که تگرگ می‌گوید."}]}, "JyECrGp-Sw8": {"videoId": "JyECrGp-Sw8", "language": "en", "isGenerated": false, "totalSentences": 8, "sentences": [{"start": 2.0, "end": 7.0, "duration": 5.0, "text": "There are about fifteen thousand nuclear weapons on Earth.", "id": 1, "persian": "حدود پانزده هزار سلاح هسته ای روی زمین وجود دارد."}, {"start": 8.0, "end": 14.0, "duration": 6.0, "text": "The United States and Russia have about seven thousand each. The remaining thousand belong to France, China, the UK, Pakistan, India, Israel and North Korea.", "id": 2, "persian": "ایالات متحده و روسیه هر کدام حدود هفت هزار نفر دارند. هزار باقی مانده متعلق به فرانسه، چین، بریتانیا، پاکستان، هند، اسرائیل و کره شمالی است."}, {"start": 15.0, "end": 21.0, "duration": 6.0, "text": "What would happen if we detonated all fifteen thousand nuclear weapons at once?", "id": 3, "persian": "اگر همه پانزده هزار سلاح هسته ای را به یکباره منفجر کنیم چه اتفاقی می افتد؟"}, {"start": 22.0, "end": 29.0, "duration": 7.0, "text": "To understand the destructive power, let's start with a single weapon: the B83 nuclear bomb.", "id": 4, "persian": "برای درک قدرت ویرانگر، اجازه دهید با یک سلاح شروع کنیم: بمب هسته ای B83."}, {"start": 30.0, "end": 37.0, "duration": 7.0, "text": "With a yield of 1.2 megatons of TNT, it is eighty times more powerful than the bomb dropped on Hiroshima.", "id": 5, "persian": "با بازده 1.2 مگاتن TNT، 80 برابر قدرتمندتر از بمبی است که روی هیروشیما انداخته شد."}, {"start": 38.0, "end": 45.0, "duration": 7.0, "text": "If detonated in the center of a major city, the fireball would vaporize everything within a kilometer in fractions of a second.", "id": 6, "persian": "اگر گلوله آتشین در مرکز یک شهر بزرگ منفجر شود، همه چیز را در عرض یک کیلومتر در کسری از ثانیه تبخیر می کند."}, {"start": 46.0, "end": 53.0, "duration": 7.0, "text": "The blast wave would flatten buildings across a radius of four kilometers, and thermal radiation would cause severe burns miles away.", "id": 7, "persian": "موج انفجار ساختمان ها را در شعاع چهار کیلومتری مسطح می کند و تشعشعات حرارتی باعث سوختگی شدید کیلومترها دورتر می شود."}, {"start": 54.0, "end": 62.0, "duration": 8.0, "text": "Now, imagine gathering all fifteen thousand warheads into a single pile in the Amazon rainforest and detonating them simultaneously.", "id": 8, "persian": "حال، تصور کنید که همه پانزده هزار کلاهک را در یک توده در جنگل های آمازون جمع آوری کرده و همزمان آنها را منفجر کنید."}]}, "UF8uR6Z6KLc": {"videoId": "UF8uR6Z6KLc", "language": "en", "isGenerated": false, "totalSentences": 46, "sentences": [{"start": 7.47, "end": 10.47, "duration": 3.0, "text": "This program is brought to you by Stanford University.", "id": 1, "persian": "این برنامه توسط دانشگاه استنفورد برای شما آورده شده است."}, {"start": 10.47, "end": 15.2, "duration": 4.73, "text": "Please visit us at stanford.edu.", "id": 2, "persian": "لطفا از ما در stanford.edu دیدن کنید."}, {"start": 22.49, "end": 28.1, "duration": 5.61, "text": "Thank you. I am honored to be with you today at your commencement", "id": 3, "persian": "متشکرم. مفتخرم که امروز در آغاز کار شما در کنار شما هستم"}, {"start": 28.1, "end": 33.5, "duration": 5.4, "text": "from one of the finest universities in the world.", "id": 4, "persian": "از یکی از بهترین دانشگاه های دنیا"}, {"start": 35.56, "end": 41.56, "duration": 6.0, "text": "Truth be told, I never graduated from college,", "id": 5, "persian": "راستش من هرگز از دانشگاه فارغ التحصیل نشدم،"}, {"start": 41.56, "end": 46.8, "duration": 5.24, "text": "and this is the closest I've ever gotten to a college graduation.", "id": 6, "persian": "و این نزدیکترین چیزی است که تا به حال به فارغ التحصیلی از دانشگاه رسیده ام."}, {"start": 47.9, "end": 54.2, "duration": 6.3, "text": "Today I want to tell you three stories from my life. That's it. No big deal. Just three stories.", "id": 7, "persian": "امروز می خواهم سه داستان از زندگی ام را برای شما تعریف کنم. همین است. چیز مهمی نیست. فقط سه داستان"}, {"start": 56.4, "end": 60.1, "duration": 3.7, "text": "The first story is about connecting the dots.", "id": 8, "persian": "داستان اول در مورد اتصال نقاط است."}, {"start": 62.0, "end": 68.3, "duration": 6.3, "text": "I dropped out of Reed College after the first 6 months, but then stayed around as a drop-in for another 18 months.", "id": 9, "persian": "من بعد از 6 ماه اول کالج رید را رها کردم، اما بعد از آن به مدت 18 ماه دیگر در آنجا ماندم."}, {"start": 69.8, "end": 74.2, "duration": 4.4, "text": "So why did I drop out? It started before I was born.", "id": 10, "persian": "پس چرا انصراف دادم؟ قبل از تولد من شروع شد."}, {"start": 75.5, "end": 81.0, "duration": 5.5, "text": "My biological mother was a young, unwed college graduate student, and she decided to put me up for adoption.", "id": 11, "persian": "مادر بیولوژیکی من یک دانشجوی جوان و مجرد فارغ التحصیل کالج بود و تصمیم گرفت مرا برای فرزندخواندگی بپذیرد."}, {"start": 82.2, "end": 88.5, "duration": 6.3, "text": "She felt very strongly that I should be adopted by college graduates, so everything was all set for me to be adopted at birth by a lawyer and his wife.", "id": 12, "persian": "او به شدت احساس می کرد که من باید توسط فارغ التحصیلان دانشگاه به فرزندی قبول شوم، بنابراین همه چیز برای من مهیا بود تا در بدو تولد توسط یک وکیل و همسرش به فرزندی قبول شوم."}, {"start": 90.0, "end": 96.0, "duration": 6.0, "text": "Except that when I popped out, they decided at the last minute that they really wanted a girl.", "id": 13, "persian": "با این تفاوت که وقتی بیرون آمدم، در آخرین لحظه به این نتیجه رسیدند که واقعاً یک دختر می خواهند."}, {"start": 97.5, "end": 104.0, "duration": 6.5, "text": "So my parents, who were on a waiting list, got a call in the middle of the night asking: 'We have an unexpected baby boy; do you want him?'", "id": 14, "persian": "بنابراین والدینم که در لیست انتظار بودند، نیمه‌شب تماس گرفتند و پرسیدند: \"ما یک نوزاد پسر غیر منتظره داریم. آیا او را می خواهی؟"}, {"start": 105.0, "end": 109.0, "duration": 4.0, "text": "They said: 'Of course.'", "id": 15, "persian": "گفتند: البته."}, {"start": 111.0, "end": 118.0, "duration": 7.0, "text": "My biological mother later found out that my mother had never graduated from college and that my father had never graduated from high school.", "id": 16, "persian": "مادر بیولوژیک من بعداً متوجه شد که مادرم هرگز از دانشگاه فارغ التحصیل نشده و پدرم هرگز از دبیرستان فارغ التحصیل نشده است."}, {"start": 119.0, "end": 125.0, "duration": 6.0, "text": "She refused to sign the final adoption papers. She only relented a few months later when my parents promised that I would go to college.", "id": 17, "persian": "او از امضای مدارک نهایی فرزندخواندگی امتناع کرد. او تنها چند ماه بعد زمانی که والدینم قول دادند که من به دانشگاه بروم تسلیم شد."}, {"start": 127.0, "end": 133.0, "duration": 6.0, "text": "And 17 years later, I did go to college. But I naively chose a college that was almost as expensive as Stanford.", "id": 18, "persian": "و 17 سال بعد، من به دانشگاه رفتم. اما من ساده لوحانه دانشگاهی را انتخاب کردم که تقریباً به اندازه استانفورد گران بود."}, {"start": 134.5, "end": 142.0, "duration": 7.5, "text": "And all of my working-class parents' savings were being spent on my college tuition.", "id": 19, "persian": "و تمام پس انداز والدین کارگر من صرف شهریه دانشگاه من می شد."}, {"start": 143.5, "end": 150.0, "duration": 6.5, "text": "After six months, I couldn't see the value in it. I had no idea what I wanted to do with my life.", "id": 20, "persian": "بعد از شش ماه، نمی‌توانم ارزش آن را ببینم. نمی دانستم می خواهم با زندگیم چه کنم."}, {"start": 151.0, "end": 158.0, "duration": 7.0, "text": "And no idea how college was going to help me figure it out. And here I was spending all of the money my parents had saved their entire life.", "id": 21, "persian": "و هیچ ایده ای ندارم که کالج چگونه به من کمک می کند تا آن را بفهمم. و در اینجا من تمام پولی را خرج می کردم که پدر و مادرم تمام زندگی خود را پس انداز کرده بودند."}, {"start": 159.0, "end": 165.0, "duration": 6.0, "text": "So I decided to drop out and trust that it would all work out okay.", "id": 22, "persian": "بنابراین تصمیم گرفتم ترک تحصیل کنم و اطمینان داشته باشم که همه چیز درست خواهد شد."}, {"start": 166.0, "end": 172.0, "duration": 6.0, "text": "It was pretty scary at the time, but looking back, it was one of the best decisions I ever made.", "id": 23, "persian": "در آن زمان بسیار ترسناک بود، اما با نگاهی به گذشته، این یکی از بهترین تصمیماتی بود که تا به حال گرفتم."}, {"start": 173.0, "end": 181.0, "duration": 8.0, "text": "The minute I dropped out, I could stop taking the required classes that didn't interest me, and begin dropping in on the ones that looked interesting.", "id": 24, "persian": "به محض اینکه درس را رها کردم، می‌توانستم در کلاس‌های مورد نیازی که برایم جالب نبود شرکت نکنم و کلاس‌هایی را که جالب به نظر می‌رسند رها کنم."}, {"start": 182.0, "end": 189.0, "duration": 7.0, "text": "Reed College at that time offered perhaps the best calligraphy instruction in the country.", "id": 25, "persian": "کالج رید در آن زمان شاید بهترین آموزش خوشنویسی را در کشور ارائه می کرد."}, {"start": 190.0, "end": 198.0, "duration": 8.0, "text": "Throughout the campus every poster, every label on every drawer, was beautifully hand calligraphed.", "id": 26, "persian": "در سرتاسر دانشگاه، هر پوستر، هر برچسب روی هر کشو، به زیبایی با دست خوشنویسی شده بود."}, {"start": 199.0, "end": 207.0, "duration": 8.0, "text": "Because I had dropped out and didn't have to take the normal classes, I decided to take a calligraphy class to learn how to do this.", "id": 27, "persian": "چون درس را رها کرده بودم و مجبور نبودم در کلاس های معمولی شرکت کنم، تصمیم گرفتم در کلاس خوشنویسی شرکت کنم تا این کار را یاد بگیرم."}, {"start": 208.0, "end": 217.0, "duration": 9.0, "text": "I learned about serif and sans-serif typefaces, about varying the amount of space between different letter combinations, about what makes great typography great.", "id": 28, "persian": "من در مورد حروف سرف و sans-serif، در مورد تغییر مقدار فاصله بین ترکیب حروف مختلف، در مورد آنچه که تایپوگرافی عالی را عالی می کند، یاد گرفتم."}, {"start": 218.0, "end": 226.0, "duration": 8.0, "text": "It was historical, artistically subtle in a way that science can't capture, and I found it fascinating.", "id": 29, "persian": "تاریخی بود، از لحاظ هنری ظریف بود به گونه ای که علم نمی تواند آن را به تصویر بکشد، و من آن را جذاب یافتم."}, {"start": 228.0, "end": 236.0, "duration": 8.0, "text": "None of this had even a hope of any practical application in my life. But ten years later, when we were designing the first Macintosh computer, it all came back to me.", "id": 30, "persian": "هیچ یک از اینها حتی امیدی به کاربرد عملی در زندگی من نداشت. اما ده سال بعد، زمانی که ما در حال طراحی اولین کامپیوتر مکینتاش بودیم، همه چیز به من بازگشت."}, {"start": 237.0, "end": 244.0, "duration": 7.0, "text": "And we designed it all into the Mac. It was the first computer with beautiful typography.", "id": 31, "persian": "و ما همه آن را در مک طراحی کردیم. این اولین کامپیوتر با تایپوگرافی زیبا بود."}, {"start": 245.0, "end": 252.0, "duration": 7.0, "text": "If I had never dropped in on that single course in college, the Mac would have never had multiple typefaces or proportionally spaced fonts.", "id": 32, "persian": "اگر هرگز در آن واحد در کالج شرکت نکرده بودم، مک هرگز چند تایپ فیس یا فونت های متناسب با فاصله نداشت."}, {"start": 253.0, "end": 261.0, "duration": 8.0, "text": "And since Windows just copied the Mac, it's likely that no personal computer would have them.", "id": 33, "persian": "و از آنجایی که ویندوز به تازگی مک را کپی کرده است، این احتمال وجود دارد که هیچ رایانه شخصی آنها را نداشته باشد."}, {"start": 262.0, "end": 270.0, "duration": 8.0, "text": "Of course it was impossible to connect the dots looking forward when I was in college. But it was very, very clear looking backwards ten years later.", "id": 34, "persian": "البته زمانی که من در کالج بودم، اتصال نقطه ها به آینده غیرممکن بود. اما ده سال بعد خیلی خیلی واضح بود."}, {"start": 271.0, "end": 279.0, "duration": 8.0, "text": "Again, you can't connect the dots looking forward; you can only connect them looking backwards.", "id": 35, "persian": "باز هم، شما نمی توانید نقاط را به آینده متصل کنید. شما فقط می توانید آنها را به عقب وصل کنید."}, {"start": 280.0, "end": 288.0, "duration": 8.0, "text": "So you have to trust that the dots will somehow connect in your future.", "id": 36, "persian": "بنابراین باید اعتماد داشته باشید که نقاط به نوعی در آینده شما به هم متصل خواهند شد."}, {"start": 289.0, "end": 298.0, "duration": 9.0, "text": "You have to trust in something — your gut, destiny, life, karma, whatever.", "id": 37, "persian": "شما باید به چیزی اعتماد کنید - دل، سرنوشت، زندگی، کارما، هر چیز دیگری."}, {"start": 299.0, "end": 307.0, "duration": 8.0, "text": "Because believing that the dots will connect down the road will give you the confidence to follow your heart, even when it leads you off the well-worn path.", "id": 38, "persian": "زیرا باور به اینکه نقاط در مسیر جاده به هم متصل می شوند، به شما اعتماد به نفس می دهد تا از قلب خود پیروی کنید، حتی زمانی که شما را از مسیر فرسوده خارج می کند."}, {"start": 308.0, "end": 313.0, "duration": 5.0, "text": "And that will make all the difference.", "id": 39, "persian": "و این همه تفاوت را ایجاد خواهد کرد."}, {"start": 840.0, "end": 846.0, "duration": 6.0, "text": "Your time is limited, so don't waste it living someone else's life.", "id": 40, "persian": "زمان شما محدود است، پس آن را با زندگی دیگران هدر ندهید."}, {"start": 847.0, "end": 855.0, "duration": 8.0, "text": "Don't be trapped by dogma — which is living with the results of other people's thinking.", "id": 41, "persian": "گرفتار عقاید جزمی نشوید - که زندگی با نتایج تفکر دیگران است."}, {"start": 856.0, "end": 864.0, "duration": 8.0, "text": "Don't let the noise of others' opinions drown out your own inner voice.", "id": 42, "persian": "اجازه ندهید سر و صدای نظرات دیگران صدای درون شما را خفه کند."}, {"start": 865.0, "end": 875.0, "duration": 10.0, "text": "And most important, have the courage to follow your heart and intuition. They somehow already know what you truly want to become.", "id": 43, "persian": "و مهمتر از همه، شجاعت پیروی از قلب و شهود خود را داشته باشید. آنها به نوعی می دانند که شما واقعاً می خواهید چه چیزی شوید."}, {"start": 876.0, "end": 880.0, "duration": 4.0, "text": "Everything else is secondary.", "id": 44, "persian": "همه چیز ثانویه است."}, {"start": 885.0, "end": 892.0, "duration": 7.0, "text": "Stay Hungry. Stay Foolish.", "id": 45, "persian": "گرسنه بمان. احمق بمان."}, {"start": 893.0, "end": 900.0, "duration": 7.0, "text": "Thank you all very much.", "id": 46, "persian": "از همه شما بسیار سپاسگزارم."}]}, "arj7oStGLkU": {"videoId": "arj7oStGLkU", "language": "en", "isGenerated": false, "totalSentences": 6, "sentences": [{"start": 12.0, "end": 18.0, "duration": 6.0, "text": "So in college, I was a government major, which means I had to write a lot of papers.", "id": 1, "persian": "بنابراین در کالج، من ارشد دولتی بودم، یعنی باید مقالات زیادی می نوشتم."}, {"start": 19.0, "end": 25.0, "duration": 6.0, "text": "Now, when a normal student writes a paper, they spread the work out a little bit over time.", "id": 2, "persian": "حالا وقتی یک دانش آموز عادی مقاله می نویسد، کار را کمی به مرور زمان پخش می کنند."}, {"start": 26.0, "end": 32.0, "duration": 6.0, "text": "You know, maybe you start on day one, you do a little bit on day two, and by the end, everything is done smoothly.", "id": 3, "persian": "می دانید، شاید از روز اول شروع کنید، در روز دوم کمی انجام دهید و در پایان همه چیز به آرامی انجام شود."}, {"start": 33.0, "end": 38.0, "duration": 5.0, "text": "I had a plan to do that too. But then the paper would come along, and I would do this instead.", "id": 4, "persian": "من هم برای این کار برنامه داشتم. اما بعداً کاغذ می آمد، و من به جای آن این کار را انجام می دادم."}, {"start": 39.0, "end": 45.0, "duration": 6.0, "text": "I would do nothing for weeks, and then write the entire 90-page paper in the last 72 hours before the deadline!", "id": 5, "persian": "هفته‌ها هیچ کاری نمی‌کنم، و سپس کل مقاله 90 صفحه‌ای را در 72 ساعت گذشته قبل از ضرب‌الاجل می‌نویسم!"}, {"start": 46.0, "end": 53.0, "duration": 7.0, "text": "I pulled two all-nighters, sprinted across campus, turned it in at the very last second, and thought: 'That was terrible. I can never do that again.'", "id": 6, "persian": "دو تا شب را کشیدم، با سرعت در محوطه دانشگاه دویدم، در آخرین ثانیه آن را تحویل دادم و فکر کردم: «این وحشتناک بود. من هرگز نمی توانم این کار را دوباره انجام دهم."}]}, "d0NHOpeczUU": {"videoId": "d0NHOpeczUU", "language": "en", "isGenerated": false, "totalSentences": 31, "sentences": [{"start": 12.0, "end": 17.5, "duration": 5.5, "text": "A few years ago, I felt like I was stuck in a rut.", "id": 1, "persian": "چند سال پیش احساس می‌کردم در بلاتکلیفی گیر کرده‌ام."}, {"start": 18.0, "end": 24.0, "duration": 6.0, "text": "So I decided to follow in the footsteps of the great American philosopher, Morgan Spurlock,", "id": 2, "persian": "بنابراین تصمیم گرفتم راه فیلسوف بزرگ آمریکایی مورگان اسپرلوک را دنبال کنم."}, {"start": 24.5, "end": 28.5, "duration": 4.0, "text": "and try something new for 30 days.", "id": 3, "persian": "و چیزی جدید را به مدت 30 روز امتحان کنید."}, {"start": 29.0, "end": 32.5, "duration": 3.5, "text": "The idea is actually pretty simple.", "id": 4, "persian": "ایده در واقع بسیار ساده است."}, {"start": 33.0, "end": 39.5, "duration": 6.5, "text": "Think about something you've always wanted to add to your life and try it for the next 30 days.", "id": 5, "persian": "به چیزی فکر کنید که همیشه می خواستید به زندگی خود اضافه کنید و آن را برای 30 روز آینده امتحان کنید."}, {"start": 40.0, "end": 46.0, "duration": 6.0, "text": "It turns out 30 days is just about the right amount of time to add a new habit or subtract a habit", "id": 6, "persian": "به نظر می رسد 30 روز تقریباً زمان مناسبی برای اضافه کردن یک عادت جدید یا کم کردن یک عادت است"}, {"start": 46.5, "end": 50.0, "duration": 3.5, "text": "— like watching the news — from your life.", "id": 7, "persian": "- مانند تماشای اخبار - از زندگی شما."}, {"start": 51.0, "end": 55.5, "duration": 4.5, "text": "There's a few things I learned while doing these 30-day challenges.", "id": 8, "persian": "در حین انجام این چالش های 30 روزه چند چیز یاد گرفتم."}, {"start": 56.0, "end": 62.0, "duration": 6.0, "text": "The first was, instead of the months flying by, forgotten, the time was much more memorable.", "id": 9, "persian": "اولی این بود که به جای گذشتن ماه ها فراموش شده، زمان بسیار به یاد ماندنی تر بود."}, {"start": 63.0, "end": 69.0, "duration": 6.0, "text": "Part of this challenge was to take a picture every day for a month.", "id": 10, "persian": "بخشی از این چالش، گرفتن عکس هر روز به مدت یک ماه بود."}, {"start": 69.5, "end": 76.0, "duration": 6.5, "text": "And I remember exactly where I was and what I was doing that day.", "id": 11, "persian": "و دقیقاً به یاد دارم که آن روز کجا بودم و چه کار می کردم."}, {"start": 77.0, "end": 83.5, "duration": 6.5, "text": "I also noticed that as I started to do more and harder 30-day challenges, my self-confidence grew.", "id": 12, "persian": "همچنین متوجه شدم که با شروع به انجام چالش های 30 روزه بیشتر و سخت تر، اعتماد به نفسم افزایش یافت."}, {"start": 84.0, "end": 90.0, "duration": 6.0, "text": "I went from desk-dwelling computer nerd to the kind of guy who bikes to work — for fun!", "id": 13, "persian": "من از یک آدم نادان کامپیوتری که روی میز کار می‌کرد به آن آدمی رسیدم که با دوچرخه به محل کار می‌رود - برای سرگرمی!"}, {"start": 91.0, "end": 97.0, "duration": 6.0, "text": "Even last year, I ended up hiking up Mt. Kilimanjaro, the highest mountain in Africa.", "id": 14, "persian": "حتی سال گذشته، من در نهایت به کوه کلیمانجارو، بلندترین کوه آفریقا، صعود کردم."}, {"start": 98.0, "end": 104.0, "duration": 6.0, "text": "I would never have been that adventurous before I started my 30-day challenges.", "id": 15, "persian": "قبل از شروع چالش های 30 روزه هرگز آنقدر ماجراجو نبودم."}, {"start": 105.0, "end": 111.0, "duration": 6.0, "text": "I also figured out that if you really want something badly enough, you can do anything for 30 days.", "id": 16, "persian": "من همچنین متوجه شدم که اگر واقعاً چیزی را به اندازه کافی می خواهید، می توانید هر کاری را برای 30 روز انجام دهید."}, {"start": 112.0, "end": 118.0, "duration": 6.0, "text": "Have you ever wanted to write a novel? Every November, tens of thousands of people try to write their own 50,000-word novel from scratch in 30 days.", "id": 17, "persian": "آیا تا به حال خواسته اید رمان بنویسید؟ هر ماه نوامبر، ده ها هزار نفر سعی می کنند رمان 50000 کلمه ای خود را در 30 روز از ابتدا بنویسند."}, {"start": 119.0, "end": 125.0, "duration": 6.0, "text": "It turns out, all you have to do is write 1,667 words a day for a month.", "id": 18, "persian": "به نظر می رسد، تنها کاری که باید انجام دهید این است که روزانه 1667 کلمه به مدت یک ماه بنویسید."}, {"start": 126.0, "end": 130.0, "duration": 4.0, "text": "So I did. By the way, the secret is not to go to sleep until you've written your words for the day.", "id": 19, "persian": "بنابراین من انجام دادم. به هر حال، راز این است که تا زمانی که کلمات خود را برای آن روز ننوشته اید، نخوابید."}, {"start": 131.0, "end": 137.0, "duration": 6.0, "text": "You might be sleep-deprived, but you'll finish your novel!", "id": 20, "persian": "شاید کم خوابی، اما رمانت را تمام می کنی!"}, {"start": 138.0, "end": 145.0, "duration": 7.0, "text": "So is my book the next great American novel? No. I wrote it in a month. It's awful.", "id": 21, "persian": "پس آیا کتاب من رمان بزرگ بعدی آمریکایی است؟ نه من در یک ماه نوشتم. افتضاح است."}, {"start": 146.0, "end": 153.0, "duration": 7.0, "text": "But for the rest of my life, if I meet John Hodgman at a TED party, I don't have to say, 'I'm a computer scientist.'", "id": 22, "persian": "اما تا آخر عمر، اگر جان هاجمن را در یک مهمانی TED ملاقات کنم، مجبور نیستم بگویم من یک دانشمند کامپیوتر هستم."}, {"start": 154.0, "end": 158.0, "duration": 4.0, "text": "No, no, if I want to, I can say, 'I'm a novelist.'", "id": 23, "persian": "نه، نه، اگر بخواهم می توانم بگویم: «من رمان نویس هستم»."}, {"start": 159.0, "end": 166.0, "duration": 7.0, "text": "So here's one last thing I'd like to mention. I learned that when I made small, sustainable changes,", "id": 24, "persian": "بنابراین در اینجا آخرین چیزی است که می خواهم به آن اشاره کنم. یاد گرفتم که وقتی تغییرات کوچک و پایدار ایجاد کردم،"}, {"start": 167.0, "end": 173.0, "duration": 6.0, "text": "things I could keep doing, they were more likely to stick.", "id": 25, "persian": "کارهایی که می توانستم به انجامشان ادامه دهم، احتمال بیشتری داشت که بمانند."}, {"start": 174.0, "end": 180.0, "duration": 6.0, "text": "There's nothing wrong with big, crazy challenges. In fact, they're a ton of fun.", "id": 26, "persian": "چالش های بزرگ و احمقانه ایرادی ندارد. در واقع، آنها بسیار سرگرم کننده هستند."}, {"start": 181.0, "end": 186.0, "duration": 5.0, "text": "But they're less likely to stick.", "id": 27, "persian": "اما احتمال چسبیدن آنها کمتر است."}, {"start": 187.0, "end": 194.0, "duration": 7.0, "text": "So here's my question to you: What are you waiting for?", "id": 28, "persian": "بنابراین سوال من از شما این است: منتظر چه چیزی هستید؟"}, {"start": 195.0, "end": 202.0, "duration": 7.0, "text": "I guarantee you the next 30 days are going to pass whether you like it or not,", "id": 29, "persian": "من به شما تضمین می کنم که 30 روز آینده خواه ناخواه می گذرد."}, {"start": 203.0, "end": 208.0, "duration": 5.0, "text": "so why not think about something you have always wanted to try and give it a shot for the next 30 days?", "id": 30, "persian": "پس چرا به چیزی که همیشه می خواستید امتحان کنید فکر نکنید و برای 30 روز آینده آن را امتحان کنید؟"}, {"start": 209.0, "end": 213.0, "duration": 4.0, "text": "Thank you.", "id": 31, "persian": "متشکرم."}]}, "qp0HIF3SfI4": {"videoId": "qp0HIF3SfI4", "language": "en", "isGenerated": false, "totalSentences": 16, "sentences": [{"start": 1.0, "end": 6.0, "duration": 5.0, "text": "How do you explain when things don't go as we assume?", "id": 1, "persian": "وقتی همه چیز آنطور که ما تصور می کنیم پیش نمی رود، چگونه توضیح می دهید؟"}, {"start": 7.0, "end": 13.0, "duration": 6.0, "text": "Or better, how do you explain when others are able to achieve things that seem to defy all of the assumptions?", "id": 2, "persian": "یا بهتر، چگونه توضیح می دهید زمانی که دیگران قادر به دستیابی به چیزهایی هستند که به نظر می رسد همه مفروضات را نادیده می گیرند؟"}, {"start": 14.0, "end": 21.0, "duration": 7.0, "text": "For example: Why is Apple so innovative? Year after year, after year, they're more innovative than all their competition.", "id": 3, "persian": "به عنوان مثال: چرا اپل اینقدر نوآور است؟ سال به سال، سال به سال، آنها از همه رقبای خود نوآورتر هستند."}, {"start": 22.0, "end": 28.0, "duration": 6.0, "text": "And yet, they're just a computer company. They're just like everyone else.", "id": 4, "persian": "و با این حال، آنها فقط یک شرکت کامپیوتری هستند. اونا هم مثل بقیه هستن"}, {"start": 29.0, "end": 36.0, "duration": 7.0, "text": "They have the same access to the same talent, the same agencies, the same consultants, the same media.", "id": 5, "persian": "آنها به همان استعدادها، همان آژانس ها، همان مشاوران، همان رسانه ها دسترسی دارند."}, {"start": 37.0, "end": 44.0, "duration": 7.0, "text": "Then why is it that they seem to have something different? Why is it that Martin Luther King led the Civil Rights Movement?", "id": 6, "persian": "پس چرا به نظر می رسد که آنها چیز متفاوتی دارند؟ چرا مارتین لوتر کینگ رهبری جنبش حقوق مدنی را بر عهده داشت؟"}, {"start": 45.0, "end": 52.0, "duration": 7.0, "text": "He wasn't the only man who suffered in a pre-civil rights America, and he certainly wasn't the only great orator of the day. Why him?", "id": 7, "persian": "او تنها مردی نبود که در آمریکای قبل از حقوق مدنی رنج می‌برد، و مطمئناً تنها خطیب بزرگ آن روز نبود. چرا او؟"}, {"start": 53.0, "end": 60.0, "duration": 7.0, "text": "And why is it that the Wright brothers were able to figure out controlled, powered man flight when there were certainly other teams who were better qualified, better funded?", "id": 8, "persian": "و چرا برادران رایت می‌توانستند پرواز انسان کنترل‌شده و نیرومند را دریابند در حالی که مطمئناً تیم‌های دیگری وجود داشتند که واجد شرایط بهتر و بودجه بهتری بودند؟"}, {"start": 61.0, "end": 67.0, "duration": 6.0, "text": "There is a pattern here. As it turns out, there is a pattern that all the great inspiring leaders and organizations in the world follow.", "id": 9, "persian": "در اینجا یک الگو وجود دارد. همانطور که مشخص است، الگویی وجود دارد که همه رهبران و سازمان های الهام بخش بزرگ در جهان از آن پیروی می کنند."}, {"start": 68.0, "end": 74.0, "duration": 6.0, "text": "Whether it's Apple, or Martin Luther King, or the Wright brothers, they all think, act and communicate the exact same way.", "id": 10, "persian": "چه اپل باشد، چه مارتین لوتر کینگ، یا برادران رایت، همه آنها دقیقاً به یک شکل فکر می کنند، عمل می کنند و ارتباط برقرار می کنند."}, {"start": 75.0, "end": 80.0, "duration": 5.0, "text": "And it's the complete opposite to everyone else.", "id": 11, "persian": "و کاملا برعکس بقیه است."}, {"start": 81.0, "end": 86.0, "duration": 5.0, "text": "I call it the Golden Circle: Why, How, What.", "id": 12, "persian": "من آن را دایره طلایی می نامم: چرا، چگونه، چه."}, {"start": 87.0, "end": 94.0, "duration": 7.0, "text": "Every single organization on the planet knows WHAT they do, 100 percent. Some know HOW they do it.", "id": 13, "persian": "هر سازمانی در این سیاره 100 درصد می داند که چه کاری انجام می دهد. برخی می دانند که چگونه این کار را انجام می دهند."}, {"start": 95.0, "end": 102.0, "duration": 7.0, "text": "But very, very few people or organizations know WHY they do what they do.", "id": 14, "persian": "اما تعداد بسیار کمی از افراد یا سازمان ها می دانند که چرا کاری را که انجام می دهند انجام می دهند."}, {"start": 103.0, "end": 110.0, "duration": 7.0, "text": "By 'Why' I don't mean 'to make a profit.' That's a result. By 'Why,' I mean: What's your purpose? What's your cause? What's your belief?", "id": 15, "persian": "منظور من از \"چرا\" \"به دست آوردن سود\" نیست. این یک نتیجه است. منظورم از \"چرا\" این است: هدف شما چیست؟ علت شما چیست؟ اعتقاد شما چیست؟"}, {"start": 111.0, "end": 118.0, "duration": 7.0, "text": "People don't buy what you do; they buy why you do it.", "id": 16, "persian": "مردم کاری را که شما انجام می دهید نمی خرند. آنها می خرند که چرا شما این کار را می کنید."}]}, "z-IR48Mb3W0": {"videoId": "z-IR48Mb3W0", "language": "en", "isGenerated": false, "totalSentences": 5, "sentences": [{"start": 1.0, "end": 7.0, "duration": 6.0, "text": "Depression is the leading cause of disability worldwide. In the United States, close to 10 percent of adults struggle with it.", "id": 1, "persian": "افسردگی عامل اصلی ناتوانی در سراسر جهان است. در ایالات متحده، نزدیک به 10 درصد از بزرگسالان با آن دست و پنجه نرم می کنند."}, {"start": 8.0, "end": 15.0, "duration": 7.0, "text": "Because it's a mental illness, it can be much harder to understand than, say, high cholesterol or a broken bone.", "id": 2, "persian": "از آنجایی که این یک بیماری روانی است، درک آن بسیار دشوارتر از مثلاً کلسترول بالا یا شکستگی استخوان است."}, {"start": 16.0, "end": 23.0, "duration": 7.0, "text": "One major source of confusion is the difference between having depression and just feeling depressed.", "id": 3, "persian": "یکی از منابع اصلی سردرگمی، تفاوت بین افسردگی و احساس افسردگی است."}, {"start": 24.0, "end": 31.0, "duration": 7.0, "text": "Almost everyone feels down from time to time. Getting a bad grade, losing a job, having an argument — these can all trigger sadness.", "id": 4, "persian": "تقریباً همه گاهی اوقات احساس ناراحتی می کنند. گرفتن نمره بد، از دست دادن شغل، مشاجره - همه اینها باعث غم و اندوه می شود."}, {"start": 32.0, "end": 40.0, "duration": 8.0, "text": "Clinical depression, however, is a medical disorder. It won't go away just because you want it to, and it lingers for at least two consecutive weeks.", "id": 5, "persian": "اما افسردگی بالینی یک اختلال پزشکی است. فقط به این دلیل که شما می خواهید از بین نمی رود و حداقل برای دو هفته متوالی باقی می ماند."}]}, "lH-INWE9t6I": {"videoId": "lH-INWE9t6I", "title": "Living Alone vlog | 5am grocery shop, new monitor, meeting neighbours", "language": "en", "isGenerated": false, "totalSentences": 175, "sentences": [{"id": 1, "start": 0.24, "end": 9.84, "duration": 9.6, "text": "It's 5:59 and I'm just waiting outside the shops for it to open. Tada!", "persian": "ساعت 5:59 است و من فقط بیرون از مغازه ها منتظر باز شدن آن هستم. تادا!"}, {"id": 2, "start": 7.92, "end": 11.92, "duration": 4.0, "text": "How I'm going to make the best baby ever", "persian": "چطور می‌خواهم بهترین بچه‌ی تاریخ را بسازم"}, {"id": 3, "start": 9.84, "end": 17.24, "duration": 7.4, "text": "under an hour [music] and be at work on time.", "persian": "کمتر از یک ساعت [موسیقی] و سر وقت سر کار باشید."}, {"id": 4, "start": 12.56, "end": 17.24, "duration": 4.68, "text": ">> Three, two, one. Smile.", "persian": ">> سه، دو، یک. لبخند بزن"}, {"id": 5, "start": 20.3, "end": 22.32, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 6, "start": 24.89, "end": 26.91, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 7, "start": 32.08, "end": 39.12, "duration": 7.04, "text": "It's 5:59 and I'm just waiting outside the shops for it to open in 1 minute", "persian": "ساعت 5:59 است و من فقط بیرون از مغازه ها منتظر هستم تا 1 دقیقه دیگر باز شود"}, {"id": 8, "start": 37.92, "end": 45.04, "duration": 7.12, "text": "because [music] I've been craving these chocolatecovered raspberries so bad since 2:00 a.m. this morning [music]", "persian": "چون [موسیقی] من از ساعت 2:00 صبح امروز خیلی هوس این تمشک های شکلاتی شده ام [موسیقی]"}, {"id": 9, "start": 42.96, "end": 49.52, "duration": 6.56, "text": "because I had a really bad migraine yesterday. So, I went to bed in the", "persian": "چون دیروز میگرن خیلی بدی داشتم. بنابراین، من در رختخواب رفتم"}, {"id": 10, "start": 47.04, "end": 51.75, "duration": 4.71, "text": "middle of the day to sleep it off and", "persian": "وسط روز به خوابیدن آن و"}, {"id": 11, "start": 49.52, "end": 56.16, "duration": 6.64, "text": "woke up like 12 hours later the next [music] day at 2:00 a.m. And since then,", "persian": "12 ساعت بعد روز بعد [موسیقی] در ساعت 2 بامداد از خواب بیدار شدم و از آن زمان،"}, {"id": 12, "start": 53.44, "end": 60.72, "duration": 7.28, "text": "I couldn't go back to sleep. And I still", "persian": "نمیتونستم برگردم بخوابم و من هنوز"}, {"id": 13, "start": 56.16, "end": 63.8, "duration": 7.64, "text": "need to be at work in 3 hours, but it'll be okay.", "persian": "باید 3 ساعت دیگر سر کار باشم، اما مشکلی نیست."}, {"id": 14, "start": 65.5, "end": 67.52, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 15, "start": 76.64, "end": 78.66, "duration": 2.02, "text": ">> [music]", "persian": ">> [موسیقی]"}, {"id": 16, "start": 82.4, "end": 89.6, "duration": 7.2, "text": ">> I actually never bought these before myself. I tried it a [music] little bit", "persian": ">> من در واقع هرگز اینها را قبل از خودم نخریدم. کمی [موسیقی] را امتحان کردم"}, {"id": 17, "start": 87.04, "end": 93.84, "duration": 6.8, "text": "from my friends and I fell in love since then and I Googled it and apparently", "persian": "من و دوستانم از آن زمان عاشق شدیم و آن را در گوگل جستجو کردم و ظاهراً"}, {"id": 18, "start": 91.44, "end": 98.96, "duration": 7.52, "text": "it's like quite popular and hyped up anyway. And I see the hype.", "persian": "به هر حال بسیار محبوب است و تبلیغاتی شده است. و من تبلیغات تبلیغاتی را می بینم."}, {"id": 19, "start": 96.94, "end": 103.72, "duration": 6.78, "text": "[music] Oh my god, I found them.", "persian": "[موسیقی] اوه خدای من، آنها را پیدا کردم."}, {"id": 20, "start": 103.84, "end": 113.64, "duration": 9.8, "text": "I'm so excited. Okay, I'm going to get one of these and then one dark", "persian": "من خیلی هیجان زده هستم. باشه، یکی از اینا رو میگیرم و بعد یکی تاریک"}, {"id": 21, "start": 109.44, "end": 119.27, "duration": 9.83, "text": "chocolate, one um strawberries.", "persian": "شکلات، یک ام توت فرنگی."}, {"id": 22, "start": 117.25, "end": 119.27, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 23, "start": 123.8, "end": 125.82, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 24, "start": 133.92, "end": 140.76, "duration": 6.84, "text": "We've got all the ingredients now cuz I'm going to do bagel for breakfast.", "persian": "ما الان همه مواد را داریم چون می‌خواهم برای صبحانه شیرینی پزی درست کنم."}, {"id": 25, "start": 140.83, "end": 148.56, "duration": 7.73, "text": "[music] >> Yes.", "persian": "[موسیقی] >> بله."}, {"id": 26, "start": 145.36, "end": 151.36, "duration": 6.0, "text": ">> Okay. It's um like a vlog thing.", "persian": ">> باشه. این شبیه یک چیز vlog است."}, {"id": 27, "start": 148.56, "end": 154.68, "duration": 6.12, "text": ">> Oh, okay. Yeah, the next one.", "persian": ">> اوه، باشه. آره بعدی"}, {"id": 28, "start": 151.36, "end": 154.68, "duration": 3.32, "text": ">> Looks like that.", "persian": ">> به نظر می رسد."}, {"id": 29, "start": 155.24, "end": 157.26, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 30, "start": 159.04, "end": 162.96, "duration": 3.92, "text": "Sorry, I forgot to get something. Can I", "persian": "ببخشید یادم رفت چیزی بگیرم میتونم"}, {"id": 31, "start": 161.04, "end": 165.96, "duration": 4.92, "text": "go get that? I'll leave this here for a second.", "persian": "برو بگیرش؟ من این را برای یک ثانیه اینجا می گذارم."}, {"id": 32, "start": 170.3, "end": 172.32, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 33, "start": 175.54, "end": 177.56, "duration": 2.02, "text": ">> [music]", "persian": ">> [موسیقی]"}, {"id": 34, "start": 182.96, "end": 189.48, "duration": 6.52, "text": ">> Maybe that's quite mistake.", "persian": ">> شاید این کاملا اشتباه است."}, {"id": 35, "start": 184.64, "end": 194.59, "duration": 9.95, "text": ">> Yeah, it is small. Yeah, >> please tap or insert your payment card.", "persian": ">> آره، کوچک است. بله، >> لطفاً کارت پرداخت خود را ضربه بزنید یا وارد کنید."}, {"id": 36, "start": 192.57, "end": 205.12, "duration": 12.55, "text": "[music] >> Thanks for shopping at >> Thank you. Bye. Yes, that's everything.", "persian": "[موسیقی] >> با تشکر از خرید در >> متشکرم. خداحافظ بله، همه چیز همین است."}, {"id": 37, "start": 200.96, "end": 209.52, "duration": 8.56, "text": "Some people don't get hungry at all in the morning and I'm the opposite of", "persian": "بعضی ها صبح ها اصلا گرسنه نمی شوند و من برعکس"}, {"id": 38, "start": 207.04, "end": 211.12, "duration": 4.08, "text": "that. I wake up so hungry. Like right", "persian": "که خیلی گرسنه بیدار میشم درست مثل"}, {"id": 39, "start": 209.52, "end": 216.0, "duration": 6.48, "text": "now I could eat the world. I'm going to eat those chocolate chocolate covered", "persian": "حالا می توانستم دنیا را بخورم. من می خواهم آن شکلات های شکلاتی را با پوشش بخورم"}, {"id": 40, "start": 213.6, "end": 221.36, "duration": 7.76, "text": "strawberries and bagels and like have a huge breakfast before work. So I'm so", "persian": "توت فرنگی و شیرینی و مانند آن قبل از کار یک صبحانه بزرگ میل کنید. پس من اینطور هستم"}, {"id": 41, "start": 218.24, "end": 226.48, "duration": 8.24, "text": "excited right now. I think if you're a morning person, most of the times you do", "persian": "در حال حاضر هیجان زده من فکر می کنم اگر شما یک فرد صبحگاهی هستید، بیشتر اوقات این کار را می کنید"}, {"id": 42, "start": 224.72, "end": 230.2, "duration": 5.48, "text": "wake up hungry and like you need a breakfast in the morning.", "persian": "گرسنه از خواب بیدار شوید و انگار صبح به صبحانه نیاز دارید."}, {"id": 43, "start": 234.49, "end": 238.04, "duration": 3.55, "text": ">> [music] >> Okay.", "persian": ">> [موسیقی] >> باشه."}, {"id": 44, "start": 238.8, "end": 241.8, "duration": 3.0, "text": "Okay.", "persian": "باشه"}, {"id": 45, "start": 245.63, "end": 253.76, "duration": 8.13, "text": "[music] I'm kind of annoyed that I forgot the salmon.", "persian": "[موسیقی] از اینکه ماهی قزل آلا را فراموش کردم یک جورهایی اذیت می شوم."}, {"id": 46, "start": 250.88, "end": 256.8, "duration": 5.92, "text": "Oh, shoot. I forgot salmon.", "persian": "اوه شلیک کن ماهی سالمون رو فراموش کردم"}, {"id": 47, "start": 253.76, "end": 260.92, "duration": 7.16, "text": "Oh, no. We're going to have a vegetarian breakfast done, shall we?", "persian": "اوه، نه. قرار است یک صبحانه گیاهی بخوریم، درست است؟"}, {"id": 48, "start": 260.96, "end": 268.4, "duration": 7.44, "text": "Oh, do [snorts] you know what?", "persian": "اوه، آیا [خروپف] می دانید چیست؟"}, {"id": 49, "start": 263.44, "end": 270.08, "duration": 6.64, "text": "I can't I can't compromise.", "persian": "من نمی توانم نمی توانم سازش کنم."}, {"id": 50, "start": 268.4, "end": 278.64, "duration": 10.24, "text": "I've decided to walk to the corner shop to get that salmon for my [music]", "persian": "من تصمیم گرفتم به مغازه گوشه ای بروم تا آن ماهی قزل آلا را برای [موسیقی] خود تهیه کنم."}, {"id": 51, "start": 274.0, "end": 287.08, "duration": 13.08, "text": "bagel because I intended to have a feast this morning [music] and I won't compromise.", "persian": "شیرینی شیرینی پزی چون قصد داشتم امروز صبح [موسیقی] ضیافتی داشته باشم و سازش نخواهم کرد."}, {"id": 52, "start": 284.08, "end": 287.08, "duration": 3.0, "text": "Sorry.", "persian": "متاسفم"}, {"id": 53, "start": 288.48, "end": 293.8, "duration": 5.32, "text": "Where's my phone? And I still need to go to work.", "persian": "گوشی من کجاست؟ و من هنوز باید بروم سر کار."}, {"id": 54, "start": 298.64, "end": 303.36, "duration": 4.72, "text": "How I'm going to make the best bagel", "persian": "چگونه می خواهم بهترین شیرینی را درست کنم"}, {"id": 55, "start": 300.24, "end": 306.0, "duration": 5.76, "text": "ever under an hour and eat it and be at", "persian": "همیشه کمتر از یک ساعت و آن را بخورید و در آن باشید"}, {"id": 56, "start": 303.36, "end": 311.6, "duration": 8.24, "text": "work on time. Of course, we want [music] heated up and crispy bagels. So, I'm", "persian": "به موقع کار کنید البته، ما می خواهیم [موسیقی] شیرینی های داغ و ترد. بنابراین، من هستم"}, {"id": 57, "start": 308.56, "end": 315.11, "duration": 6.55, "text": "going to put it in the oven.", "persian": "قرار است آن را در فر بگذارم"}, {"id": 58, "start": 311.6, "end": 319.8, "duration": 8.2, "text": "Actually, [music] you know what?", "persian": "در واقع، [موسیقی] می دانید چیست؟"}, {"id": 59, "start": 323.57, "end": 325.59, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 60, "start": 332.09, "end": 334.11, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 61, "start": 337.44, "end": 342.08, "duration": 4.64, "text": "Ignore this. I burnt my kitchen towel.", "persian": "این را نادیده بگیرید. حوله آشپزخانه ام را سوزاندم."}, {"id": 62, "start": 340.6, "end": 349.2, "duration": 8.6, "text": "[music] M. This is going to be the yummiest bagel ever. Honestly, [music] you can't", "persian": "[موسیقی] M. این خوشمزه ترین شیرینی تا به حال خواهد بود. راستش، [موسیقی] شما نمی توانید"}, {"id": 63, "start": 345.76, "end": 351.6, "duration": 5.84, "text": "even find as good bagel as this outside.", "persian": "حتی نان شیرینی خوبی مثل این بیرون پیدا کنید."}, {"id": 64, "start": 349.2, "end": 355.36, "duration": 6.16, "text": "Like, you would pay for this and actually pay double for this because", "persian": "مانند، شما برای این هزینه پرداخت می کنید و در واقع دو برابر برای آن پرداخت می کنید زیرا"}, {"id": 65, "start": 353.84, "end": 361.64, "duration": 7.8, "text": "that's how good I make it. Cuz whenever I make this bagel to my friends, they're", "persian": "من چقدر خوب درستش میکنم چون هر وقت این شیرینی را برای دوستانم درست می کنم، آنها هم هستند"}, {"id": 66, "start": 357.12, "end": 361.64, "duration": 4.52, "text": "like, I want more.", "persian": "مانند، من بیشتر می خواهم."}, {"id": 67, "start": 364.18, "end": 366.2, "duration": 2.02, "text": ">> [music]", "persian": ">> [موسیقی]"}, {"id": 68, "start": 368.77, "end": 376.32, "duration": 7.55, "text": "[music] >> One tip that [clears throat] I learned from social media, I think which helps", "persian": "[موسیقی] >> نکته ای که [گلو را پاک می کند] از رسانه های اجتماعی آموختم، فکر می کنم کمک می کند"}, {"id": 69, "start": 373.84, "end": 378.24, "duration": 4.4, "text": "me a lot is if you can't finish your", "persian": "اگر نتوانید کارتان را به پایان برسانید، من خیلی چیزها را دوست دارم"}, {"id": 70, "start": 376.32, "end": 380.72, "duration": 4.4, "text": "avocado and you don't want it to go dark", "persian": "آووکادو و نمی خواهید تاریک شود"}, {"id": 71, "start": 378.24, "end": 382.48, "duration": 4.24, "text": "for next time you use it, what you do is", "persian": "برای دفعه بعدی که از آن استفاده می کنید، کاری که انجام می دهید این است"}, {"id": 72, "start": 380.72, "end": 385.04, "duration": 4.32, "text": "get the other half, the half that you're", "persian": "نصف دیگر را دریافت کن، آن نصفی که هستی"}, {"id": 73, "start": 382.48, "end": 388.72, "duration": 6.24, "text": "not [music] going to eat, put it in a water like this and close it. Actually,", "persian": "قرار نیست [موسیقی] بخورد، آن را در این آب قرار دهید و ببندید. در واقع،"}, {"id": 74, "start": 387.6, "end": 392.88, "duration": 5.28, "text": "do you know what? I didn't learn this from social media. My flatmate when I", "persian": "میدونی چیه من این را از شبکه های اجتماعی یاد نگرفتم. همشهری من وقتی من"}, {"id": 75, "start": 390.72, "end": 398.0, "duration": 7.28, "text": "was in medical school, Cat, taught me this and it works. And then put it in", "persian": "گربه در دانشکده پزشکی بود، این را به من آموخت و کار می کند. و سپس آن را در آن قرار دهید"}, {"id": 76, "start": 394.96, "end": 402.72, "duration": 7.76, "text": "the fridge and it will be fresh and not dark.", "persian": "یخچال و تازه خواهد بود و تیره نیست."}, {"id": 77, "start": 399.6, "end": 408.68, "duration": 9.08, "text": "Okay, I'm getting warm. I'm feeling the adrenaline for real cuz I'm tight on time.", "persian": "باشه دارم گرم میشم من آدرنالین واقعی را احساس می کنم، زیرا به موقع در تنگنا هستم."}, {"id": 78, "start": 408.72, "end": 410.74, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 79, "start": 420.64, "end": 425.8, "duration": 5.16, "text": "So, we've cut our veggies. [music] Squeeze some lemon.", "persian": "بنابراین، ما سبزیجات خود را برش داده ایم. [موسیقی] مقداری لیمو را فشار دهید."}, {"id": 80, "start": 429.68, "end": 431.7, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 81, "start": 434.96, "end": 439.48, "duration": 4.52, "text": "Okay, we're also [music] going to scramble some eggs.", "persian": "خوب، ما همچنین [موسیقی] می‌خواهیم تخم‌مرغ هم بزنیم."}, {"id": 82, "start": 446.06, "end": 448.08, "duration": 2.02, "text": ">> [music]", "persian": ">> [موسیقی]"}, {"id": 83, "start": 450.64, "end": 452.66, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 84, "start": 456.54, "end": 465.71, "duration": 9.17, "text": "[music] >> Okay. I love them extra cheesy. We're", "persian": "[موسیقی] >> باشه. من آنها را دوست دارم. ما هستیم"}, {"id": 85, "start": 462.16, "end": 467.73, "duration": 5.57, "text": "going to put lots of cheese on it.", "persian": "پنیر زیادی روی آن می ریزم."}, {"id": 86, "start": 465.71, "end": 467.73, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 87, "start": 470.48, "end": 476.04, "duration": 5.56, "text": "And now I'm going to top it off with some salmon.", "persian": "و اکنون می خواهم آن را با مقداری ماهی قزل آلا اضافه کنم."}, {"id": 88, "start": 476.85, "end": 478.87, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 89, "start": 482.88, "end": 487.88, "duration": 5.0, "text": "This is so fat. Do you see this?", "persian": "این خیلی چاق است اینو میبینی؟"}, {"id": 90, "start": 494.56, "end": 501.04, "duration": 6.48, "text": "I've just finished seeing all my patients and now I'm going to go", "persian": "من تازه دیدن همه بیمارانم را تمام کرده ام و حالا می روم"}, {"id": 91, "start": 498.08, "end": 506.16, "duration": 8.08, "text": "straight to the pharmacy or any shop to get some vitamin D tablets for myself", "persian": "مستقیماً به داروخانه یا هر مغازه ای بروید تا برای خودم قرص ویتامین D تهیه کنم"}, {"id": 92, "start": 503.36, "end": 509.76, "duration": 6.4, "text": "because I saw two patients [music] in the last 2 days who presented with, you", "persian": "چون من در 2 روز گذشته دو بیمار [موسیقی] را دیدم که به شما مراجعه کردند"}, {"id": 93, "start": 508.4, "end": 515.04, "duration": 6.64, "text": "know, sleeping all the time, feeling tired all the time, low concentration,", "persian": "بدانید، همیشه خوابیدن، همیشه احساس خستگی، تمرکز کم،"}, {"id": 94, "start": 512.16, "end": 519.04, "duration": 6.88, "text": "basically all the symptoms that I have a little bit. So, I'm thinking, you know", "persian": "اساسا تمام علائمی که من دارم کمی. بنابراین، من فکر می کنم، می دانید"}, {"id": 95, "start": 517.04, "end": 524.24, "duration": 7.2, "text": "what? Do I have low vitamin D [music] levels as well? Do I need to take", "persian": "چی؟ آیا سطح ویتامین D [موسیقی] پایینی هم دارم؟ آیا لازم است بگیرم"}, {"id": 96, "start": 520.88, "end": 528.59, "duration": 7.71, "text": "vitamin D as well? Um, [clears throat] this is actually such a common", "persian": "ویتامین D هم همینطور؟ اوم، [گلو را پاک می کند] این در واقع بسیار رایج است"}, {"id": 97, "start": 525.84, "end": 532.88, "duration": 7.04, "text": "experience as doctors like when you see [music] your patients having similar", "persian": "زمانی که می‌بینید [موسیقی] بیمارانتان شبیه آن هستند، مانند پزشکان تجربه کنید"}, {"id": 98, "start": 530.56, "end": 536.0, "duration": 5.44, "text": "symptoms to what you have, you think, \"Oh my god, I might have this. I might", "persian": "شما فکر می کنید، \"اوه خدای من، من ممکن است این را داشته باشم"}, {"id": 99, "start": 534.4, "end": 537.6, "duration": 3.2, "text": "have that. I might have cancer.\" Or when", "persian": "آن را داشته باشد. ممکن است سرطان داشته باشم.» یا چه زمانی"}, {"id": 100, "start": 536.0, "end": 542.16, "duration": 6.16, "text": "I was a medical student, so many of my friends would read about a disease and", "persian": "من دانشجوی پزشکی بودم، بنابراین بسیاری از دوستانم در مورد یک بیماری و"}, {"id": 101, "start": 540.0, "end": 546.72, "duration": 6.72, "text": "they would think, \"Oh my god, I have this. I have that. Do I have this", "persian": "آنها فکر می کردند، \"اوه خدای من، من این را دارم، آن را دارم. آیا این را دارم"}, {"id": 102, "start": 543.76, "end": 551.44, "duration": 7.68, "text": "disease?\" It's just what happens basically. But actually in the UK, we're", "persian": "بیماری؟» این دقیقاً همان چیزی است که اساساً اتفاق می افتد. اما در واقع در بریتانیا، ما هستیم"}, {"id": 103, "start": 549.44, "end": 556.88, "duration": 7.44, "text": "advised to take vitamin [music] D tablets during autumn and winter time", "persian": "مصرف قرص های ویتامین D در پاییز و زمستان توصیه می شود"}, {"id": 104, "start": 554.24, "end": 561.44, "duration": 7.2, "text": "regardless because of how less sunshine this country gets anyway, especially if", "persian": "صرف نظر از اینکه این کشور چقدر آفتاب کمتری دارد، به خصوص اگر"}, {"id": 105, "start": 558.88, "end": 566.0, "duration": 7.12, "text": "you're a minority like myself. So like if you come from Mediterranean", "persian": "شما مثل من اقلیتی هستید پس اگر از مدیترانه آمده اید، لایک کنید"}, {"id": 106, "start": 563.04, "end": 575.04, "duration": 12.0, "text": "background or if you are African, Caribbean, Southeast Asian, like you're more likely to get low", "persian": "پس زمینه یا اگر آفریقایی، کارائیب، آسیای جنوب شرقی هستید، مثل اینکه احتمال پایین آمدن شما بیشتر است"}, {"id": 107, "start": 573.13, "end": 579.12, "duration": 5.99, "text": "[music] vitamin D levels. Moral of the story, if you're in the UK or if you're", "persian": "[موسیقی] سطح ویتامین D. اخلاقیات داستان، اگر در بریتانیا هستید یا اگر هستید"}, {"id": 108, "start": 577.04, "end": 583.68, "duration": 6.64, "text": "in a country that doesn't get a lot of sunshine, get yourself a over the", "persian": "در کشوری که آفتاب زیادی ندارد، خود را از آن عبور دهید"}, {"id": 109, "start": 581.76, "end": 588.72, "duration": 6.96, "text": "counter vitamin D tablets and take it daily. Though this is not a medical advice.", "persian": "با قرص های ویتامین D مقابله کنید و آن را روزانه مصرف کنید. اگرچه این یک توصیه پزشکی نیست."}, {"id": 110, "start": 587.28, "end": 591.6, "duration": 4.32, "text": "You shouldn't get medical advice on YouTube, [music] I'm pretty sure. I'm", "persian": "شما نباید در یوتیوب مشاوره پزشکی دریافت کنید، [موسیقی] کاملاً مطمئن هستم. من هستم"}, {"id": 111, "start": 589.92, "end": 596.68, "duration": 6.76, "text": "just talking about my experience and I'm going to go get it now. Let's start.", "persian": "فقط در مورد تجربه ام صحبت می کنم و اکنون می روم آن را دریافت کنم. بیایید شروع کنیم."}, {"id": 112, "start": 597.37, "end": 599.39, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 113, "start": 604.57, "end": 606.59, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 114, "start": 614.4, "end": 619.64, "duration": 5.24, "text": "[music] Let's", "persian": "[موسیقی] بیایید"}, {"id": 115, "start": 622.26, "end": 624.28, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 116, "start": 636.16, "end": 639.16, "duration": 3.0, "text": "go.", "persian": "برو"}, {"id": 117, "start": 646.72, "end": 651.84, "duration": 5.12, "text": "I got myself a monitor. I never ever had", "persian": "برای خودم مانیتور گرفتم من هرگز نداشتم"}, {"id": 118, "start": 649.92, "end": 658.32, "duration": 8.4, "text": "a monitor in my life and [music] never used one for my personal work ever. I've", "persian": "یک مانیتور در زندگی من و [موسیقی] هرگز از آن برای کارهای شخصی من استفاده نکردم. من دارم"}, {"id": 119, "start": 655.04, "end": 665.92, "duration": 10.88, "text": "always heard YouTubers, entrepreneurs, gamers, and anyone really using monitor and saying how it improves their", "persian": "همیشه از یوتیوب‌برها، کارآفرینان، گیمرها و هر کسی که واقعاً از مانیتور استفاده می‌کند می‌شنود و می‌گوید چگونه آن را بهبود می‌بخشد."}, {"id": 120, "start": 663.28, "end": 672.52, "duration": 9.24, "text": "productivity and workflow. So, I wanted to give it a go and see how having a", "persian": "بهره وری و گردش کار بنابراین، من می خواستم آن را انجام دهم و ببینم چگونه داشتن یک"}, {"id": 121, "start": 668.08, "end": 672.52, "duration": 4.44, "text": "larger screen helps.", "persian": "صفحه نمایش بزرگتر کمک می کند."}, {"id": 122, "start": 677.2, "end": 684.68, "duration": 7.48, "text": "We've got cables.", "persian": "ما کابل داریم"}, {"id": 123, "start": 680.8, "end": 684.68, "duration": 3.88, "text": "They smell really weird.", "persian": "واقعا بوی عجیبی دارند."}, {"id": 124, "start": 688.88, "end": 693.92, "duration": 5.04, "text": "I think this is what the monitor sits", "persian": "من فکر می کنم این همان چیزی است که مانیتور می نشیند"}, {"id": 125, "start": 690.72, "end": 700.88, "duration": 10.16, "text": "on, right? It looks like it. I hope it's not too much building and", "persian": "در، درست است؟ به نظر می رسد. امیدوارم زیاد ساختمان نباشد و"}, {"id": 126, "start": 698.24, "end": 703.12, "duration": 4.88, "text": "gathering cuz I'm not up for that right", "persian": "جمع کردن چون من برای این حق نیستم"}, {"id": 127, "start": 700.88, "end": 706.92, "duration": 6.04, "text": "now cuz I just got back from my parents house and I drove.", "persian": "حالا چون تازه از خانه پدر و مادرم برگشتم و رانندگی کردم."}, {"id": 128, "start": 709.2, "end": 712.92, "duration": 3.72, "text": "How do you do this?", "persian": "چگونه این کار را انجام می دهید؟"}, {"id": 129, "start": 713.28, "end": 722.16, "duration": 8.88, "text": "Please don't tell me I need some tools for this or a screwdriver cuz I cannot", "persian": "لطفاً به من نگویید که به ابزارهایی برای این کار نیاز دارم یا به پیچ گوشتی نیاز دارم زیرا نمی توانم"}, {"id": 130, "start": 719.12, "end": 725.76, "duration": 6.64, "text": "Oh, I don't think I do.", "persian": "اوه، من فکر نمی کنم."}, {"id": 131, "start": 722.16, "end": 728.76, "duration": 6.6, "text": "I bet this sits here.", "persian": "شرط می بندم این اینجا نشسته است."}, {"id": 132, "start": 725.76, "end": 728.76, "duration": 3.0, "text": "Tada.", "persian": "تادا."}, {"id": 133, "start": 730.33, "end": 732.35, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 134, "start": 741.12, "end": 745.88, "duration": 4.76, "text": "All right.", "persian": "بسیار خوب."}, {"id": 135, "start": 742.88, "end": 745.88, "duration": 3.0, "text": "English.", "persian": "انگلیسی."}, {"id": 136, "start": 746.16, "end": 751.36, "duration": 5.2, "text": "What's happening?", "persian": "چه اتفاقی می افتد؟"}, {"id": 137, "start": 748.72, "end": 756.84, "duration": 8.12, "text": "English.", "persian": "انگلیسی."}, {"id": 138, "start": 751.36, "end": 756.84, "duration": 5.48, "text": "Oh no, not Chinese. How do I go back?", "persian": "اوه نه چینی نیست چگونه برگردم؟"}, {"id": 139, "start": 757.6, "end": 763.64, "duration": 6.04, "text": "What did I do?", "persian": "چه کار کردم؟"}, {"id": 140, "start": 760.24, "end": 763.64, "duration": 3.4, "text": "Oh my god.", "persian": "اوه خدای من."}, {"id": 141, "start": 767.67, "end": 769.69, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 142, "start": 772.91, "end": 774.93, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 143, "start": 785.44, "end": 795.76, "duration": 10.32, "text": "I've just come off my >> Yeah, >> I'm in my next door neighbor's Diwali celebration.", "persian": "من همین الان بیرون آمدم >> آره، >> در جشن دیوالی همسایه همسایه ام هستم."}, {"id": 144, "start": 792.96, "end": 799.16, "duration": 6.2, "text": ">> We're with other doctors from the same hospital. [laughter]", "persian": ">> ما با پزشکان دیگر از همان بیمارستان هستیم. [خنده]"}, {"id": 145, "start": 802.4, "end": 806.6, "duration": 4.2, "text": "Can we not talk about practice?", "persian": "آیا نمی توانیم در مورد تمرین صحبت کنیم؟"}, {"id": 146, "start": 806.97, "end": 813.84, "duration": 6.87, "text": "[music] [laughter] And then you layer [singing] it with the", "persian": "[موسیقی] [خنده] و سپس آن را با [آواز] لایه‌بندی می‌کنید"}, {"id": 147, "start": 811.76, "end": 815.52, "duration": 3.76, "text": "chana. Put some pomegranate seeds on it.", "persian": "چانا مقداری دانه انار روی آن قرار دهید."}, {"id": 148, "start": 813.84, "end": 818.52, "duration": 4.68, "text": "Squeeze a little bit of lemon. Put some yogurt.", "persian": "کمی لیمو را فشار دهید. مقداری ماست بریزید."}, {"id": 149, "start": 821.44, "end": 824.24, "duration": 2.8, "text": ">> Okay, I'll go behind.", "persian": ">> بسیار خوب، من پشت سر می روم."}, {"id": 150, "start": 822.4, "end": 825.44, "duration": 3.04, "text": ">> I can.", "persian": ">> من می توانم."}, {"id": 151, "start": 824.24, "end": 826.96, "duration": 2.72, "text": ">> You better do it properly.", "persian": ">> بهتر است آن را به درستی انجام دهید."}, {"id": 152, "start": 825.44, "end": 831.56, "duration": 6.12, "text": ">> No.", "persian": ">> خیر"}, {"id": 153, "start": 826.96, "end": 831.56, "duration": 4.6, "text": "A bit lower down. Come a bit lower.", "persian": "کمی پایین تر یه کم بیا پایین"}, {"id": 154, "start": 831.6, "end": 838.04, "duration": 6.44, "text": "Okay, everyone look here. Three, [music] two, one. Smile.", "persian": "باشه همه اینجا رو نگاه کن سه، [موسیقی] دو، یک. لبخند بزن"}, {"id": 155, "start": 843.12, "end": 847.92, "duration": 4.8, "text": ">> Next to the lens on the left. Yeah.", "persian": ">> کنار لنز سمت چپ. آره"}, {"id": 156, "start": 846.92, "end": 850.92, "duration": 4.0, "text": "[music] >> Smile.", "persian": "[موسیقی] >> لبخند بزنید."}, {"id": 157, "start": 851.36, "end": 859.2, "duration": 7.84, "text": ">> Should we see if that was okay?", "persian": ">> آیا باید ببینیم که مشکلی ندارد؟"}, {"id": 158, "start": 855.36, "end": 862.2, "duration": 6.84, "text": ">> Oh my god, that's cute. Wait, can I >> admire?", "persian": ">> اوه خدای من، این زیباست. صبر کنید، آیا می توانم >> تحسین کنم؟"}, {"id": 159, "start": 863.3, "end": 865.32, "duration": 2.02, "text": "[music]", "persian": "[موسیقی]"}, {"id": 160, "start": 867.88, "end": 872.72, "duration": 4.84, "text": "[music] >> Should I turn this off?", "persian": "[موسیقی] >> آیا باید این را خاموش کنم؟"}, {"id": 161, "start": 871.12, "end": 873.76, "duration": 2.64, "text": ">> Is someone going to record?", "persian": ">> آیا کسی قرار است ضبط کند؟"}, {"id": 162, "start": 872.72, "end": 875.28, "duration": 2.56, "text": ">> I can record.", "persian": ">> من می توانم ضبط کنم."}, {"id": 163, "start": 873.76, "end": 877.92, "duration": 4.16, "text": ">> Oh this going to blow out. Maybe I'll stay inside.", "persian": "آه این رفتن به منفجر کردن. شاید داخل بمانم"}, {"id": 164, "start": 876.56, "end": 881.12, "duration": 4.56, "text": ">> No, there is a breeze.", "persian": ">> نه، یک نسیم وجود دارد."}, {"id": 165, "start": 877.92, "end": 882.88, "duration": 4.96, "text": ">> Why? Like >> be careful.", "persian": ">> چرا؟ لایک >> مراقب باشید."}, {"id": 166, "start": 882.08, "end": 885.92, "duration": 3.84, "text": ">> Ready.", "persian": ">> آماده است."}, {"id": 167, "start": 882.88, "end": 889.76, "duration": 6.88, "text": ">> Do it one at a time.", "persian": ">> آن را یکی یکی انجام دهید."}, {"id": 168, "start": 885.92, "end": 892.17, "duration": 6.25, "text": "Once one person likes, we can all >> the [laughter]", "persian": "وقتی یک نفر دوست داشت، همه ما می توانیم >> [خنده]"}, {"id": 169, "start": 893.44, "end": 898.0, "duration": 4.56, "text": ">> Someone's just going to like on fire.", "persian": ">> کسی فقط در آتش دوست دارد."}, {"id": 170, "start": 896.08, "end": 899.04, "duration": 2.96, "text": ">> Come on. Come on.", "persian": ">> بیا. بیا"}, {"id": 171, "start": 898.0, "end": 900.24, "duration": 2.24, "text": ">> Oh, wow.", "persian": ">> اوه، وای."}, {"id": 172, "start": 899.04, "end": 904.76, "duration": 5.72, "text": ">> Oh, there you go.", "persian": ">> اوه، شما بروید."}, {"id": 173, "start": 900.24, "end": 904.76, "duration": 4.52, "text": ">> A so pretty.", "persian": ">> خیلی زیباست"}, {"id": 174, "start": 904.8, "end": 912.44, "duration": 7.64, "text": "Happy Diwali. Happy Diwali.", "persian": "دیوالی مبارک. دیوالی مبارک."}, {"id": 175, "start": 909.12, "end": 912.44, "duration": 3.32, "text": "Stay nice.", "persian": "خوب بمان"}]}};
+
+// Helper: Extract Video ID from any YouTube URL
+function extractYouTubeId(urlOrId) {
+  if (!urlOrId) return '';
+  urlOrId = urlOrId.trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(urlOrId)) return urlOrId;
+  const patterns = [
+    /(?:v=|\/v\/|embed\/|shorts\/|youtu\.be\/|\/e\/|watch\?v=|\&v=)([a-zA-Z0-9_-]{11})/,
+    /youtube\.com\/live\/([a-zA-Z0-9_-]{11})/
+  ];
+  for (const p of patterns) {
+    const m = urlOrId.match(p);
+    if (m && m[1]) return m[1];
+  }
+  return '';
+}
+
+// Global State
+const state = {
+  player: null,
+  playerReady: false,
+  videoId: 'lH-INWE9t6I', // Set to user's requested video by default
+  videoTitle: 'Living Alone vlog | 5am grocery shop, new monitor, meeting neighbours',
+  videoAuthor: 'Daily English Vlog',
+  sentences: (EMBEDDED_VIDEOS['lH-INWE9t6I'] && EMBEDDED_VIDEOS['lH-INWE9t6I'].sentences) || (EMBEDDED_VIDEOS['UF8uR6Z6KLc'] && EMBEDDED_VIDEOS['UF8uR6Z6KLc'].sentences) || [],
+  currentIndex: 0,
+  isTracking: true,
+  autoScroll: true,
+  subtitleMode: 'dual',
+  playbackSpeed: 1.0,
+  loopCountLimit: 0,
+  currentLoopCount: 0,
+  pauseDelay: 2,
+  isLoopPausing: false,
+  
+  // Recording
+  mediaRecorder: null,
+  audioChunks: [],
+  audioStream: null,
+  audioContext: null,
+  analyser: null,
+  isRecording: false,
+  recordedAudios: {},
+  
+  // Speech Recognition
+  recognition: null,
+  isRecognizing: false,
+  
+  // Storage & Stats
+  wordbook: JSON.parse(localStorage.getItem('shadowtube_wordbook') || '[]'),
+  completedSentences: new Set(JSON.parse(localStorage.getItem('shadowtube_completed') || '[]')),
+  stats: JSON.parse(localStorage.getItem('shadowtube_stats') || '{"practiced":0,"totalScore":0,"attempts":0}'),
+  sessionSeconds: 0,
+  flashcardIndex: 0,
+  flashcardFlipped: false,
+};
+
+// Session Timer
+setInterval(() => {
+  state.sessionSeconds++;
+  const m = String(Math.floor(state.sessionSeconds / 60)).padStart(2, '0');
+  const s = String(state.sessionSeconds % 60).padStart(2, '0');
+  const timerEl = document.getElementById('stat-timer');
+  if (timerEl) timerEl.textContent = `${m}:${s}`;
+}, 1000);
+
+document.addEventListener('DOMContentLoaded', () => {
+  initUI();
+  initSpeechRecognition();
+  updateStatsUI();
+  updateWordbookBadge();
+  
+  // Set initial video input value to user's requested URL
+  const urlInput = document.getElementById('yt-url-input');
+  if (urlInput) urlInput.value = 'https://youtu.be/lH-INWE9t6I?si=TleqrYoiQq8oe0tq';
+  
+  // Render initial sentences immediately (0ms)
+  loadVideoData(state.videoId);
+  
+  // Init Player
+  initYouTubePlayer(state.videoId);
+  
+  document.getElementById('yt-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('yt-url-input').value.trim();
+    if (input) loadNewVideo(input);
+  });
+});
+
+// YouTube Player Initializer with fallback for content:// and file://
+function initYouTubePlayer(videoId) {
+  const container = document.getElementById('youtube-player');
+  if (!container) return;
+
+  // On mobile local files (content:// or file://), iframe with embed URL is the most reliable
+  const isLocalFile = window.location.protocol !== 'http:' && window.location.protocol !== 'https:';
+  
+  container.innerHTML = `
+    <iframe 
+      id="yt-iframe"
+      class="w-full h-full border-0"
+      src="https://www.youtube-nocookie.com/embed/${videoId}?enablejsapi=1&playsinline=1&rel=0" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+      allowfullscreen>
+    </iframe>
+  `;
+
+  // Try attaching YT.Player API if available
+  if (typeof YT !== 'undefined' && YT.Player) {
+    try {
+      state.player = new YT.Player('yt-iframe', {
+        events: {
+          onReady: onPlayerReady,
+          onStateChange: onPlayerStateChange,
+        }
+      });
+    } catch (e) {
+      console.log('Iframe created with fallback mode');
+    }
+  } else {
+    window.onYouTubeIframeAPIReady = function() {
+      try {
+        state.player = new YT.Player('yt-iframe', {
+          events: {
+            onReady: onPlayerReady,
+            onStateChange: onPlayerStateChange,
+          }
+        });
+      } catch (e) {}
+    };
+  }
+}
+
+function onPlayerReady() {
+  state.playerReady = true;
+  startPlaybackSyncLoop();
+}
+
+function onPlayerStateChange(event) {
+  if (event.data === (window.YT ? YT.PlayerState.PLAYING : 1)) {
+    state.isTracking = true;
+  }
+}
+
+// Playback Sync Engine
+let syncInterval = null;
+function startPlaybackSyncLoop() {
+  if (syncInterval) clearInterval(syncInterval);
+  syncInterval = setInterval(() => {
+    if (!state.player || !state.sentences.length) return;
+    
+    let currentTime = 0;
+    try {
+      if (state.player.getCurrentTime) {
+        currentTime = state.player.getCurrentTime();
+      }
+    } catch (e) {
+      return;
+    }
+    
+    if (currentTime <= 0) return;
+    
+    const curr = state.sentences[state.currentIndex];
+    
+    // Auto-Loop handler
+    if (curr && state.loopCountLimit > 0 && !state.isLoopPausing) {
+      if (currentTime >= curr.end) {
+        if (state.currentLoopCount < state.loopCountLimit) {
+          state.currentLoopCount++;
+          state.isLoopPausing = true;
+          try { state.player.pauseVideo(); } catch (e) {}
+          
+          let pauseTime = state.pauseDelay === 'auto' ? Math.max(1.5, curr.duration) : parseFloat(state.pauseDelay);
+          showToast(`مکث گفتاری (${pauseTime}s) - نوبت شماست تکرار کنید! 🎙️`, 'info');
+          
+          setTimeout(() => {
+            state.isLoopPausing = false;
+            if (state.player && state.player.seekTo) {
+              try {
+                state.player.seekTo(curr.start, true);
+                state.player.playVideo();
+              } catch (e) {}
+            }
+          }, pauseTime * 1000);
+          return;
+        } else {
+          state.currentLoopCount = 0;
+        }
+      }
+    }
+    
+    if (!state.isLoopPausing) {
+      const activeIdx = state.sentences.findIndex(s => currentTime >= s.start && currentTime < s.end);
+      if (activeIdx !== -1 && activeIdx !== state.currentIndex) {
+        setActiveSentenceIndex(activeIdx, false);
+      }
+    }
+  }, 150);
+}
+
+// Load Video & Transcript
+async function loadNewVideo(urlOrId) {
+  const vid = extractYouTubeId(urlOrId);
+  if (!vid) {
+    showToast('لینک یا شناسه یوتیوب نامعتبر است.', 'error');
+    return;
+  }
+  
+  state.videoId = vid;
+  initYouTubePlayer(vid);
+  loadVideoData(vid);
+}
+
+async function loadVideoData(vid) {
+  // 1. Check embedded offline database first (0ms)
+  if (EMBEDDED_VIDEOS[vid]) {
+    const data = EMBEDDED_VIDEOS[vid];
+    state.sentences = data.sentences || [];
+    state.currentIndex = 0;
+    
+    document.getElementById('video-title').textContent = data.title || `ویدیوی یوتیوب (${vid})`;
+    document.getElementById('video-title').title = data.title || '';
+    
+    renderTranscriptList();
+    if (state.sentences.length > 0) {
+      setActiveSentenceIndex(0, false);
+    }
+    showToast('جملات و زیرنویس با موفقیت بارگذاری شد! ✨', 'success');
+    return;
+  }
+  
+  // 2. If running with active backend server, fetch from API
+  try {
+    const infoRes = await fetch(`/api/video-info?v=${vid}`);
+    if (infoRes.ok) {
+      const info = await infoRes.json();
+      document.getElementById('video-title').textContent = info.title;
+      document.getElementById('video-title').title = info.title;
+      document.getElementById('video-author').textContent = `کانال: ${info.author}`;
+    }
+    
+    const transRes = await fetch(`/api/transcript?v=${vid}&group=true&translate=true`);
+    if (transRes.ok) {
+      const transData = await transRes.json();
+      state.sentences = transData.sentences || [];
+      state.currentIndex = 0;
+      renderTranscriptList();
+      if (state.sentences.length > 0) {
+        setActiveSentenceIndex(0, false);
+      }
+      showToast('زیرنویس و ترجمه هوشمند آماده شد!', 'success');
+      return;
+    }
+  } catch (e) {}
+
+  // 3. Fallback for custom video without cached subtitles
+  showToast('برای این ویدیوی جدید، می‌توانید با دکمه «زیرنویس دستی» متن را وارد کنید.', 'info');
+  document.getElementById('custom-srt-modal').classList.remove('hidden');
+}
+
+// UI Initialization
+function initUI() {
+  document.getElementById('btn-replay-sentence').addEventListener('click', replayCurrentSentence);
+  document.getElementById('btn-prev-sentence').addEventListener('click', prevSentence);
+  document.getElementById('btn-next-sentence').addEventListener('click', nextSentence);
+  
+  document.getElementById('speed-select').addEventListener('change', (e) => {
+    const speed = parseFloat(e.target.value);
+    state.playbackSpeed = speed;
+    if (state.player && state.player.setPlaybackRate) {
+      try { state.player.setPlaybackRate(speed); } catch (e) {}
+    }
+  });
+  
+  document.getElementById('loop-count-select').addEventListener('change', (e) => {
+    state.loopCountLimit = parseInt(e.target.value);
+    state.currentLoopCount = 0;
+  });
+  
+  document.getElementById('pause-delay-select').addEventListener('change', (e) => {
+    state.pauseDelay = e.target.value;
+  });
+  
+  document.querySelectorAll('.sub-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sub-mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.subtitleMode = btn.dataset.mode;
+      updateSubtitleVisibility();
+    });
+  });
+  
+  document.querySelectorAll('.step-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.step-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      handleStepSelection(parseInt(btn.dataset.step));
+    });
+  });
+  
+  document.getElementById('btn-mark-completed').addEventListener('click', toggleSentenceCompleted);
+  
+  document.getElementById('btn-toggle-autoscroll').addEventListener('click', () => {
+    state.autoScroll = !state.autoScroll;
+    const icon = document.getElementById('autoscroll-icon');
+    if (state.autoScroll) {
+      icon.className = 'fa-solid fa-lock text-teal-400 text-[10px]';
+      showToast('پیمایش خودکار فعال شد', 'info');
+    } else {
+      icon.className = 'fa-solid fa-lock-open text-slate-500 text-[10px]';
+      showToast('پیمایش خودکار غیرفعال شد', 'info');
+    }
+  });
+  
+  document.getElementById('transcript-search-input').addEventListener('input', (e) => {
+    filterTranscript(e.target.value.toLowerCase().trim());
+  });
+  
+  document.querySelectorAll('input[name="transcript-group-mode"]').forEach(radio => {
+    radio.addEventListener('change', (e) => {
+      loadVideoData(state.videoId);
+    });
+  });
+  
+  setupModal('btn-open-install', 'install-modal', 'btn-close-install');
+  setupModal('btn-open-curated', 'curated-modal', 'btn-close-curated', loadCuratedVideos);
+  setupModal('btn-open-wordbook', 'wordbook-modal', 'btn-close-wordbook', renderWordbookList);
+  setupModal('btn-open-guide', 'guide-modal', 'btn-close-guide');
+  setupModal('btn-open-shortcuts', 'shortcuts-modal', 'btn-close-shortcuts');
+  setupModal('btn-custom-srt', 'custom-srt-modal', 'btn-close-custom-srt');
+  setupModal(null, 'dict-modal', 'btn-close-dict');
+  
+  document.getElementById('btn-apply-custom-srt').addEventListener('click', applyCustomSRT);
+  
+  document.getElementById('tab-wordbook-list').addEventListener('click', () => {
+    document.getElementById('tab-wordbook-list').classList.add('active');
+    document.getElementById('tab-wordbook-flashcards').classList.remove('active');
+    document.getElementById('wordbook-list-view').classList.remove('hidden');
+    document.getElementById('wordbook-quiz-view').classList.add('hidden');
+    renderWordbookList();
+  });
+  
+  document.getElementById('tab-wordbook-flashcards').addEventListener('click', () => {
+    document.getElementById('tab-wordbook-flashcards').classList.add('active');
+    document.getElementById('tab-wordbook-list').classList.remove('active');
+    document.getElementById('wordbook-quiz-view').classList.remove('hidden');
+    document.getElementById('wordbook-list-view').classList.add('hidden');
+    initFlashcardQuiz();
+  });
+  
+  document.getElementById('flashcard-box').addEventListener('click', flipFlashcard);
+  document.getElementById('btn-fc-next').addEventListener('click', nextFlashcard);
+  document.getElementById('btn-fc-prev').addEventListener('click', prevFlashcard);
+  document.getElementById('btn-fc-speak').addEventListener('click', () => {
+    const word = state.wordbook[state.flashcardIndex]?.word;
+    if (word) speakText(word);
+  });
+  
+  document.getElementById('btn-export-words').addEventListener('click', exportWordbookCSV);
+  document.getElementById('btn-clear-words').addEventListener('click', clearWordbook);
+  
+  document.getElementById('btn-record-voice').addEventListener('click', toggleVoiceRecording);
+  document.getElementById('btn-play-user-recording').addEventListener('click', playUserRecording);
+  document.getElementById('btn-play-side-by-side').addEventListener('click', playSideBySide);
+  document.getElementById('btn-download-recording').addEventListener('click', downloadRecording);
+  
+  document.addEventListener('keydown', handleKeyboardShortcuts);
+}
+
+function handleStepSelection(step) {
+  if (step === 1) {
+    setSubtitleMode('dual');
+    replayCurrentSentence();
+  } else if (step === 2) {
+    setSubtitleMode('en');
+    replayCurrentSentence();
+  } else if (step === 3) {
+    setSubtitleMode('blur');
+    replayCurrentSentence();
+  } else if (step === 4) {
+    toggleVoiceRecording();
+  }
+}
+
+function setSubtitleMode(mode) {
+  state.subtitleMode = mode;
+  document.querySelectorAll('.sub-mode-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  updateSubtitleVisibility();
+}
+
+function updateSubtitleVisibility() {
+  const enEl = document.getElementById('active-en-container');
+  const faEl = document.getElementById('active-fa-container');
+  if (!enEl || !faEl) return;
+  
+  if (state.subtitleMode === 'dual') {
+    enEl.classList.remove('blur-active-text', 'hidden');
+    faEl.classList.remove('hidden');
+  } else if (state.subtitleMode === 'en') {
+    enEl.classList.remove('blur-active-text', 'hidden');
+    faEl.classList.add('hidden');
+  } else if (state.subtitleMode === 'fa') {
+    enEl.classList.add('hidden');
+    faEl.classList.remove('hidden');
+  } else if (state.subtitleMode === 'blur') {
+    enEl.classList.remove('hidden');
+    enEl.classList.add('blur-active-text');
+    faEl.classList.add('hidden');
+  }
+}
+
+// Active Sentence Handling - FIXED LTR RENDERING
+function setActiveSentenceIndex(index, seekVideo = true) {
+  if (index < 0 || index >= state.sentences.length) return;
+  state.currentIndex = index;
+  state.currentLoopCount = 0;
+  
+  const s = state.sentences[index];
+  
+  document.getElementById('active-sentence-num').textContent = index + 1;
+  document.getElementById('total-sentence-num').textContent = state.sentences.length;
+  document.getElementById('active-time-text').textContent = `${formatTime(s.start)} - ${formatTime(s.end)}`;
+  
+  const enContainer = document.getElementById('active-en-container');
+  enContainer.innerHTML = '';
+  enContainer.setAttribute('dir', 'ltr');
+  
+  const words = s.text.split(/\s+/);
+  words.forEach(w => {
+    const span = document.createElement('span');
+    span.className = 'interactive-word';
+    span.textContent = w;
+    span.setAttribute('dir', 'ltr');
+    span.addEventListener('click', () => openDictionaryModal(w));
+    enContainer.appendChild(span);
+  });
+  
+  const faContainer = document.getElementById('active-fa-container');
+  faContainer.textContent = s.persian || '';
+  
+  updateSubtitleVisibility();
+  
+  const markBtn = document.getElementById('btn-mark-completed');
+  if (state.completedSentences.has(`${state.videoId}_${index}`)) {
+    markBtn.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i><span class="text-emerald-400">تکمیل شده</span>';
+  } else {
+    markBtn.innerHTML = '<i class="fa-regular fa-circle-check text-sm"></i><span>تکمیل</span>';
+  }
+  
+  const hasRecording = !!state.recordedAudios[index];
+  const recGroup = document.getElementById('recording-playback-group');
+  if (hasRecording) {
+    recGroup.classList.remove('hidden');
+    recGroup.classList.add('flex');
+  } else {
+    recGroup.classList.add('hidden');
+    recGroup.classList.remove('flex');
+    document.getElementById('accuracy-badge-box').classList.add('hidden');
+    document.getElementById('stt-feedback-box').classList.add('hidden');
+  }
+  
+  document.querySelectorAll('.transcript-card').forEach((card, idx) => {
+    card.classList.toggle('active', idx === index);
+  });
+  
+  if (state.autoScroll) {
+    const activeCard = document.getElementById(`t-card-${index}`);
+    if (activeCard) {
+      activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+  
+  if (seekVideo && state.player && state.player.seekTo) {
+    try {
+      state.player.seekTo(s.start, true);
+      state.player.playVideo();
+    } catch (e) {}
+  }
+}
+
+function replayCurrentSentence() {
+  if (!state.sentences.length) return;
+  state.currentLoopCount = 0;
+  setActiveSentenceIndex(state.currentIndex, true);
+}
+
+function prevSentence() {
+  if (state.currentIndex > 0) {
+    setActiveSentenceIndex(state.currentIndex - 1, true);
+  }
+}
+
+function nextSentence() {
+  if (state.currentIndex < state.sentences.length - 1) {
+    setActiveSentenceIndex(state.currentIndex + 1, true);
+  }
+}
+
+function toggleSentenceCompleted() {
+  const key = `${state.videoId}_${state.currentIndex}`;
+  if (state.completedSentences.has(key)) {
+    state.completedSentences.delete(key);
+  } else {
+    state.completedSentences.add(key);
+    state.stats.practiced = (state.stats.practiced || 0) + 1;
+    saveStats();
+    showToast('جمله به عنوان تمرین‌شده علامت‌گذاری شد! 👏', 'success');
+  }
+  localStorage.setItem('shadowtube_completed', JSON.stringify(Array.from(state.completedSentences)));
+  setActiveSentenceIndex(state.currentIndex, false);
+  renderTranscriptList();
+  updateStatsUI();
+}
+
+// Render Transcript List
+function renderTranscriptList() {
+  const container = document.getElementById('transcript-list-container');
+  container.innerHTML = '';
+  
+  if (!state.sentences.length) {
+    container.innerHTML = '<div class="text-center py-12 text-slate-500 text-xs">هیچ جمله‌ای یافت نشد.</div>';
+    document.getElementById('filtered-count-badge').textContent = '0 جمله';
+    return;
+  }
+  
+  document.getElementById('filtered-count-badge').textContent = `${state.sentences.length} جمله`;
+  
+  state.sentences.forEach((s, idx) => {
+    const card = document.createElement('div');
+    const isCompleted = state.completedSentences.has(`${state.videoId}_${idx}`);
+    card.id = `t-card-${idx}`;
+    card.className = `transcript-card bg-dark-900/90 rounded-xl p-3 border border-slate-800 cursor-pointer ${idx === state.currentIndex ? 'active' : ''} ${isCompleted ? 'completed' : ''}`;
+    
+    card.innerHTML = `
+      <div class="flex items-start justify-between gap-2 mb-1">
+        <div class="flex items-center gap-1.5">
+          <span class="text-[10px] font-en font-bold text-teal-400/90 bg-teal-500/10 px-1.5 py-0.2 rounded">
+            #${idx + 1}
+          </span>
+          <span class="text-[10px] font-en text-slate-400">
+            ${formatTime(s.start)}
+          </span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button class="t-play-btn w-5 h-5 rounded bg-dark-800 hover:bg-teal-500 hover:text-slate-950 text-slate-300 text-[9px] flex items-center justify-center transition-all" title="پخش این جمله">
+            <i class="fa-solid fa-play"></i>
+          </button>
+        </div>
+      </div>
+      <p class="font-en text-xs sm:text-sm font-semibold text-slate-200 leading-snug mb-1 transcript-en-text" dir="ltr">
+        ${s.text}
+      </p>
+      <p class="text-xs text-slate-400 line-clamp-2">
+        ${s.persian || ''}
+      </p>
+    `;
+    
+    card.addEventListener('click', () => {
+      setActiveSentenceIndex(idx, true);
+    });
+    
+    container.appendChild(card);
+  });
+}
+
+function filterTranscript(query) {
+  const cards = document.querySelectorAll('.transcript-card');
+  let matchCount = 0;
+  
+  cards.forEach((card, idx) => {
+    const s = state.sentences[idx];
+    if (!s) return;
+    const match = s.text.toLowerCase().includes(query) || (s.persian && s.persian.toLowerCase().includes(query));
+    if (match) {
+      card.style.display = 'block';
+      matchCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  
+  document.getElementById('filtered-count-badge').textContent = `${matchCount} جمله`;
+}
+
+// Voice Recording
+async function toggleVoiceRecording() {
+  if (state.isRecording) {
+    stopRecording();
+  } else {
+    startRecording();
+  }
+}
+
+async function startRecording() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    state.audioStream = stream;
+    state.audioChunks = [];
+    
+    state.mediaRecorder = new MediaRecorder(stream);
+    state.mediaRecorder.ondataavailable = (e) => {
+      if (e.data.size > 0) state.audioChunks.push(e.data);
+    };
+    
+    state.mediaRecorder.onstop = () => {
+      const audioBlob = new Blob(state.audioChunks, { type: 'audio/webm' });
+      const audioUrl = URL.createObjectURL(audioBlob);
+      state.recordedAudios[state.currentIndex] = { blob: audioBlob, url: audioUrl };
+      
+      const recGroup = document.getElementById('recording-playback-group');
+      recGroup.classList.remove('hidden');
+      recGroup.classList.add('flex');
+      
+      showToast('صدای شما با موفقیت ذخیره شد! 🎉', 'success');
+      
+      if (state.recognition && state.isRecognizing) {
+        try { state.recognition.stop(); } catch (e) {}
+      }
+    };
+    
+    state.mediaRecorder.start();
+    state.isRecording = true;
+    
+    document.getElementById('btn-record-voice').classList.remove('bg-red-500/90');
+    document.getElementById('btn-record-voice').classList.add('bg-red-600', 'animate-pulse');
+    document.getElementById('record-btn-text').textContent = 'توقف ضبط (M)';
+    document.getElementById('waveform-placeholder').classList.add('hidden');
+    
+    startWaveformVisualizer(stream);
+    
+    if (state.recognition) {
+      try {
+        state.recognition.start();
+        state.isRecognizing = true;
+      } catch (e) {}
+    }
+    
+  } catch (err) {
+    showToast('دسترسی به میکروفون داده نشد. لطفا دسترسی دهید.', 'error');
+  }
+}
+
+function stopRecording() {
+  if (state.mediaRecorder && state.isRecording) {
+    state.mediaRecorder.stop();
+    state.isRecording = false;
+    
+    if (state.audioStream) {
+      state.audioStream.getTracks().forEach(t => t.stop());
+    }
+    
+    document.getElementById('btn-record-voice').classList.add('bg-red-500/90');
+    document.getElementById('btn-record-voice').classList.remove('bg-red-600', 'animate-pulse');
+    document.getElementById('record-btn-text').textContent = 'شروع ضبط صدا (M)';
+  }
+}
+
+function startWaveformVisualizer(stream) {
+  const canvas = document.getElementById('waveform-canvas');
+  const ctx = canvas.getContext('2d');
+  
+  if (!state.audioContext) {
+    state.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  
+  const source = state.audioContext.createMediaStreamSource(stream);
+  state.analyser = state.audioContext.createAnalyser();
+  state.analyser.fftSize = 64;
+  source.connect(state.analyser);
+  
+  const bufferLength = state.analyser.frequencyBinCount;
+  const dataArray = new Uint8Array(bufferLength);
+  
+  function draw() {
+    if (!state.isRecording) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    requestAnimationFrame(draw);
+    state.analyser.getByteFrequencyData(dataArray);
+    
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const barWidth = (canvas.width / bufferLength) * 1.5;
+    let x = 0;
+    
+    for (let i = 0; i < bufferLength; i++) {
+      const barHeight = (dataArray[i] / 255) * canvas.height;
+      const grad = ctx.createLinearGradient(0, canvas.height, 0, 0);
+      grad.addColorStop(0, '#14b8a6');
+      grad.addColorStop(1, '#6366f1');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
+      x += barWidth + 1;
+    }
+  }
+  draw();
+}
+
+function playUserRecording() {
+  const rec = state.recordedAudios[state.currentIndex];
+  if (!rec) return;
+  new Audio(rec.url).play();
+  showToast('پخش صدای ضبط شده شما...', 'info');
+}
+
+function playSideBySide() {
+  const rec = state.recordedAudios[state.currentIndex];
+  if (!rec) return;
+  const curr = state.sentences[state.currentIndex];
+  if (!curr) return;
+  
+  if (state.player && state.player.seekTo) {
+    try {
+      state.player.seekTo(curr.start, true);
+      state.player.playVideo();
+    } catch (e) {}
+  }
+  new Audio(rec.url).play();
+  showToast('پخش همزمان صدای شما و گوینده انگلیسی!', 'info');
+}
+
+function downloadRecording() {
+  const rec = state.recordedAudios[state.currentIndex];
+  if (!rec) return;
+  const a = document.createElement('a');
+  a.href = rec.url;
+  a.download = `shadowing_sentence_${state.currentIndex + 1}.webm`;
+  a.click();
+}
+
+// Pronunciation Analysis
+function initSpeechRecognition() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) return;
+  
+  state.recognition = new SpeechRecognition();
+  state.recognition.continuous = false;
+  state.recognition.interimResults = false;
+  state.recognition.lang = 'en-US';
+  
+  state.recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    evaluatePronunciation(transcript);
+  };
+  
+  state.recognition.onerror = () => { state.isRecognizing = false; };
+  state.recognition.onend = () => { state.isRecognizing = false; };
+}
+
+function evaluatePronunciation(userSpokenText) {
+  const curr = state.sentences[state.currentIndex];
+  if (!curr) return;
+  
+  const targetWords = curr.text.toLowerCase().replace(/[^a-zA-Z\s]/g, '').split(/\s+/);
+  const spokenWords = userSpokenText.toLowerCase().replace(/[^a-zA-Z\s]/g, '').split(/\s+/);
+  
+  let matches = 0;
+  const feedbackHtml = [];
+  
+  spokenWords.forEach(w => {
+    if (targetWords.includes(w)) {
+      matches++;
+      feedbackHtml.push(`<span class="stt-word-correct">${w}</span>`);
+    } else {
+      feedbackHtml.push(`<span class="stt-word-extra">${w}</span>`);
+    }
+  });
+  
+  targetWords.forEach(tw => {
+    if (!spokenWords.includes(tw)) {
+      feedbackHtml.push(`<span class="stt-word-missed" title="کلمه جا افتاده">${tw}</span>`);
+    }
+  });
+  
+  const accuracy = Math.min(100, Math.round((matches / Math.max(1, targetWords.length)) * 100));
+  
+  document.getElementById('accuracy-badge-box').classList.remove('hidden');
+  document.getElementById('accuracy-badge-box').classList.add('flex');
+  document.getElementById('accuracy-score-text').textContent = `${accuracy}%`;
+  
+  const feedbackBox = document.getElementById('stt-feedback-box');
+  feedbackBox.classList.remove('hidden');
+  document.getElementById('stt-recognized-words').innerHTML = feedbackHtml.join(' ');
+  
+  state.stats.attempts = (state.stats.attempts || 0) + 1;
+  state.stats.totalScore = (state.stats.totalScore || 0) + accuracy;
+  saveStats();
+  updateStatsUI();
+  
+  if (accuracy >= 80) {
+    showToast(`تلفظ عالی! نمره: ${accuracy}% 🌟`, 'success');
+  } else {
+    showToast(`نمره تلفظ: ${accuracy}%. یک‌بار دیگر تکرار کنید! 💪`, 'info');
+  }
+}
+
+// Dictionary Lookup
+async function openDictionaryModal(word) {
+  const clean = word.toLowerCase().replace(/[^a-zA-Z]/g, '');
+  if (!clean) return;
+  
+  document.getElementById('dict-word-text').textContent = clean;
+  document.getElementById('dict-phonetic-text').textContent = 'در حال جستجو...';
+  document.getElementById('dict-part-of-speech').textContent = '...';
+  document.getElementById('dict-persian-meaning').textContent = 'در حال دریافت...';
+  document.getElementById('dict-definitions-list').innerHTML = '<div class="text-slate-500 text-xs">در حال بارگذاری...</div>';
+  
+  const modal = document.getElementById('dict-modal');
+  modal.classList.remove('hidden');
+  
+  // Try free dictionary api
+  try {
+    const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${clean}`);
+    if (res.ok) {
+      const data = await res.json();
+      const first = data[0];
+      document.getElementById('dict-phonetic-text').textContent = first.phonetic || '';
+      const firstMeaning = first.meanings && first.meanings[0];
+      document.getElementById('dict-part-of-speech').textContent = firstMeaning ? firstMeaning.partOfSpeech : 'word';
+      
+      const defList = document.getElementById('dict-definitions-list');
+      defList.innerHTML = '';
+      if (first.meanings) {
+        first.meanings.slice(0, 2).forEach(m => {
+          m.definitions.slice(0, 2).forEach(d => {
+            const div = document.createElement('div');
+            div.className = 'bg-dark-900 p-2.5 rounded-lg border border-slate-800';
+            div.innerHTML = `<div class="text-slate-200 font-medium">${d.definition}</div>`;
+            defList.appendChild(div);
+          });
+        });
+      }
+      
+      // Audio button
+      document.getElementById('btn-dict-speak-audio').onclick = () => speakText(clean);
+    }
+  } catch (e) {}
+
+  // Audio pronunciation button fallback
+  document.getElementById('btn-dict-speak-audio').onclick = () => speakText(clean);
+
+  // Persian translation
+  try {
+    const res = await fetch(`/api/dictionary?word=${clean}`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data.persian) document.getElementById('dict-persian-meaning').textContent = data.persian;
+    }
+  } catch (e) {}
+
+  // Add to Wordbook
+  const saveBtn = document.getElementById('btn-dict-add-wordbook');
+  const isSaved = state.wordbook.some(w => w.word.toLowerCase() === clean);
+  document.getElementById('dict-save-btn-text').textContent = isSaved ? 'در لغت‌نامه شما موجود است (حذف)' : 'افزودن به لغت‌نامه من (فلش‌کارت)';
+  
+  saveBtn.onclick = () => {
+    toggleWordbookItem({
+      word: clean,
+      phonetic: document.getElementById('dict-phonetic-text').textContent,
+      persian: document.getElementById('dict-persian-meaning').textContent,
+      definition: '',
+      example: '',
+      contextSentence: state.sentences[state.currentIndex]?.text || '',
+    });
+    const updatedSaved = state.wordbook.some(w => w.word.toLowerCase() === clean);
+    document.getElementById('dict-save-btn-text').textContent = updatedSaved ? 'در لغت‌نامه شما موجود است (حذف)' : 'افزودن به لغت‌نامه من (فلش‌کارت)';
+  };
+}
+
+function speakText(text) {
+  if ('speechSynthesis' in window) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.9;
+    window.speechSynthesis.speak(utterance);
+  }
+}
+
+// Wordbook & Flashcards
+function toggleWordbookItem(item) {
+  const idx = state.wordbook.findIndex(w => w.word.toLowerCase() === item.word.toLowerCase());
+  if (idx !== -1) {
+    state.wordbook.splice(idx, 1);
+    showToast(`کلمه "${item.word}" حذف شد.`, 'info');
+  } else {
+    state.wordbook.unshift(item);
+    showToast(`کلمه "${item.word}" ذخیره شد! ⭐`, 'success');
+  }
+  localStorage.setItem('shadowtube_wordbook', JSON.stringify(state.wordbook));
+  updateWordbookBadge();
+}
+
+function updateWordbookBadge() {
+  const badge = document.getElementById('wordbook-badge');
+  const count = state.wordbook.length;
+  if (count > 0) {
+    badge.textContent = count;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+  document.getElementById('wb-count-badge').textContent = count;
+}
+
+function renderWordbookList() {
+  const listContainer = document.getElementById('wordbook-list-view');
+  listContainer.innerHTML = '';
+  updateWordbookBadge();
+  
+  if (!state.wordbook.length) {
+    listContainer.innerHTML = `
+      <div class="text-center py-12 text-slate-500 text-xs">
+        <i class="fa-solid fa-bookmark text-2xl text-slate-600 mb-2 block"></i>
+        هنوز کلمه‌ای ذخیره نکرده‌اید.<br>
+        روی هر کلمه‌ای در زیرنویس کلیک کنید تا آن را ذخیره کنید!
+      </div>
+    `;
+    return;
+  }
+  
+  state.wordbook.forEach((item) => {
+    const div = document.createElement('div');
+    div.className = 'bg-dark-900 border border-slate-800 rounded-xl p-3 flex items-start justify-between gap-3';
+    div.innerHTML = `
+      <div class="space-y-1 min-w-0">
+        <div class="flex items-center gap-2">
+          <h4 class="font-en font-bold text-base text-white">${item.word}</h4>
+          ${item.phonetic ? `<span class="text-xs font-en text-slate-400">${item.phonetic}</span>` : ''}
+          <button class="wb-audio-btn text-teal-400 hover:text-teal-300 text-xs p-1" title="تلفظ"><i class="fa-solid fa-volume-high"></i></button>
+        </div>
+        <p class="text-sm font-bold text-teal-300">${item.persian || ''}</p>
+        ${item.contextSentence ? `<p class="text-[11px] text-slate-500 italic mt-1 font-en" dir="ltr">"${item.contextSentence}"</p>` : ''}
+      </div>
+      <button class="wb-del-btn text-slate-500 hover:text-red-400 p-1 transition-all" title="حذف">
+        <i class="fa-solid fa-trash-can"></i>
+      </button>
+    `;
+    
+    div.querySelector('.wb-audio-btn').onclick = () => speakText(item.word);
+    div.querySelector('.wb-del-btn').onclick = () => {
+      toggleWordbookItem(item);
+      renderWordbookList();
+    };
+    
+    listContainer.appendChild(div);
+  });
+}
+
+function initFlashcardQuiz() {
+  if (!state.wordbook.length) {
+    document.getElementById('flashcard-box').innerHTML = '<div class="text-slate-400 text-sm">هیچ لغتی برای تمرین موجود نیست.</div>';
+    return;
+  }
+  state.flashcardIndex = 0;
+  state.flashcardFlipped = false;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const item = state.wordbook[state.flashcardIndex];
+  if (!item) return;
+  
+  state.flashcardFlipped = false;
+  document.getElementById('fc-word').textContent = item.word;
+  document.getElementById('fc-phonetic').textContent = item.phonetic || '';
+  document.getElementById('fc-persian').textContent = item.persian || '';
+  document.getElementById('fc-def').textContent = item.definition || '';
+  document.getElementById('fc-back-meaning').classList.add('hidden');
+}
+
+function flipFlashcard() {
+  const back = document.getElementById('fc-back-meaning');
+  state.flashcardFlipped = !state.flashcardFlipped;
+  if (state.flashcardFlipped) {
+    back.classList.remove('hidden');
+  } else {
+    back.classList.add('hidden');
+  }
+}
+
+function nextFlashcard() {
+  if (state.flashcardIndex < state.wordbook.length - 1) {
+    state.flashcardIndex++;
+  } else {
+    state.flashcardIndex = 0;
+  }
+  renderFlashcard();
+}
+
+function prevFlashcard() {
+  if (state.flashcardIndex > 0) {
+    state.flashcardIndex--;
+  } else {
+    state.flashcardIndex = state.wordbook.length - 1;
+  }
+  renderFlashcard();
+}
+
+function exportWordbookCSV() {
+  if (!state.wordbook.length) {
+    showToast('لغت‌نامه‌ای برای خروجی وجود ندارد.', 'error');
+    return;
+  }
+  let csv = 'Word,Phonetic,Persian Meaning,Context\n';
+  state.wordbook.forEach(w => {
+    csv += `"${w.word}","${w.phonetic || ''}","${w.persian || ''}","${w.contextSentence || ''}"\n`;
+  });
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `shadowtube_vocabulary_${Date.now()}.csv`;
+  a.click();
+  showToast('فایل CSV دانلود شد!', 'success');
+}
+
+function clearWordbook() {
+  if (confirm('آیا مایلید تمام لغات ذخیره شده را پاک کنید؟')) {
+    state.wordbook = [];
+    localStorage.removeItem('shadowtube_wordbook');
+    renderWordbookList();
+    showToast('لغت‌نامه پاکسازی شد.', 'info');
+  }
+}
+
+// Curated Videos
+async function loadCuratedVideos() {
+  const grid = document.getElementById('curated-grid');
+  grid.innerHTML = '';
+  
+  const videoKeys = Object.keys(EMBEDDED_VIDEOS);
+  videoKeys.forEach(vid => {
+    const v = EMBEDDED_VIDEOS[vid];
+    const card = document.createElement('div');
+    card.className = 'curated-card bg-dark-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between gap-2.5 cursor-pointer';
+    card.innerHTML = `
+      <div class="flex items-start gap-3">
+        <div class="relative w-24 h-16 rounded-lg overflow-hidden bg-black flex-shrink-0">
+          <img src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" class="w-full h-full object-cover" alt="${v.title || vid}">
+          <span class="absolute bottom-1 right-1 bg-black/80 font-en text-[10px] text-white px-1 rounded">${v.sentences ? v.sentences.length + ' جمله' : 'ویدیو'}</span>
+        </div>
+        <div class="min-w-0">
+          <h4 class="font-bold text-xs sm:text-sm text-slate-100 line-clamp-1">${v.title || `ویدیو ${vid}`}</h4>
+          <span class="text-[11px] text-teal-400 block mt-0.5">${v.totalSentences || v.sentences?.length || 0} جمله آماده</span>
+        </div>
+      </div>
+    `;
+    
+    card.onclick = () => {
+      document.getElementById('curated-modal').classList.add('hidden');
+      document.getElementById('yt-url-input').value = `https://www.youtube.com/watch?v=${vid}`;
+      loadNewVideo(vid);
+    };
+    
+    grid.appendChild(card);
+  });
+}
+
+// Custom SRT Apply
+function applyCustomSRT() {
+  const content = document.getElementById('custom-srt-textarea').value.trim();
+  if (!content) {
+    showToast('لطفا متن زیرنویس را وارد کنید.', 'error');
+    return;
+  }
+  document.getElementById('custom-srt-modal').classList.add('hidden');
+  
+  // Client-side SRT parser
+  const blocks = content.split(/\n\s*\n/);
+  const sentences = [];
+  
+  for (const block of blocks) {
+    const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+    if (lines.length >= 2) {
+      const timeMatch = lines[1].match(/(\d{2}):(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[,.](\d{3})/);
+      if (timeMatch) {
+        const h1 = parseInt(timeMatch[1]), m1 = parseInt(timeMatch[2]), s1 = parseInt(timeMatch[3]), ms1 = parseInt(timeMatch[4]);
+        const h2 = parseInt(timeMatch[5]), m2 = parseInt(timeMatch[6]), s2 = parseInt(timeMatch[7]), ms2 = parseInt(timeMatch[8]);
+        const start = +(h1 * 3600 + m1 * 60 + s1 + ms1 / 1000).toFixed(2);
+        const end = +(h2 * 3600 + m2 * 60 + s2 + ms2 / 1000).toFixed(2);
+        const text = lines.slice(2).join(' ').trim();
+        if (text) {
+          sentences.push({ id: sentences.length + 1, start, end, duration: +(end - start).toFixed(2), text, persian: '' });
+        }
+      }
+    }
+  }
+  
+  if (sentences.length === 0) {
+    const lines = content.split('\n').map(l => l.trim()).filter(Boolean);
+    lines.forEach((line, idx) => {
+      sentences.push({ id: idx + 1, start: idx * 4, end: (idx + 1) * 4, duration: 4, text: line, persian: '' });
+    });
+  }
+  
+  state.sentences = sentences;
+  state.currentIndex = 0;
+  renderTranscriptList();
+  if (state.sentences.length > 0) {
+    setActiveSentenceIndex(0, false);
+  }
+  showToast('زیرنویس سفارشی با موفقیت اعمال شد!', 'success');
+}
+
+// Keyboard Shortcuts
+function handleKeyboardShortcuts(e) {
+  if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (e.code === 'Space' || e.code === 'KeyR') {
+    e.preventDefault();
+    replayCurrentSentence();
+  } else if (e.code === 'KeyD' || e.code === 'ArrowRight') {
+    nextSentence();
+  } else if (e.code === 'KeyA' || e.code === 'ArrowLeft') {
+    prevSentence();
+  } else if (e.code === 'KeyM') {
+    toggleVoiceRecording();
+  } else if (e.code === 'KeyH') {
+    setSubtitleMode(state.subtitleMode === 'blur' ? 'dual' : 'blur');
+  }
+}
+
+function setupModal(openBtnId, modalId, closeBtnId, onOpenCallback) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  if (openBtnId) {
+    const openBtn = document.getElementById(openBtnId);
+    if (openBtn) {
+      openBtn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        if (onOpenCallback) onOpenCallback();
+      });
+    }
+  }
+  if (closeBtnId) {
+    const closeBtn = document.getElementById(closeBtnId);
+    if (closeBtn) closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+  }
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.add('hidden');
+  });
+}
+
+function showToast(msg, type = 'info') {
+  const toast = document.getElementById('toast');
+  const txt = document.getElementById('toast-text');
+  const icon = document.getElementById('toast-icon');
+  if (!toast || !txt || !icon) return;
+  
+  txt.textContent = msg;
+  if (type === 'success') {
+    icon.className = 'fa-solid fa-circle-check text-emerald-400 text-sm';
+  } else if (type === 'error') {
+    icon.className = 'fa-solid fa-circle-exclamation text-red-400 text-sm';
+  } else {
+    icon.className = 'fa-solid fa-circle-info text-teal-400 text-sm';
+  }
+  
+  toast.classList.remove('opacity-0', 'translate-y-4');
+  toast.classList.add('opacity-100', 'translate-y-0');
+  
+  setTimeout(() => {
+    toast.classList.remove('opacity-100', 'translate-y-0');
+    toast.classList.add('opacity-0', 'translate-y-4');
+  }, 3500);
+}
+
+function updateStatsUI() {
+  const pracEl = document.getElementById('stat-practiced');
+  const accEl = document.getElementById('stat-accuracy');
+  if (pracEl) pracEl.textContent = state.stats.practiced || 0;
+  const avg = state.stats.attempts ? Math.round(state.stats.totalScore / state.stats.attempts) : 0;
+  if (accEl) accEl.textContent = `${avg}%`;
+}
+
+function saveStats() {
+  localStorage.setItem('shadowtube_stats', JSON.stringify(state.stats));
+}
+
+function formatTime(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+</script>
+</body>
+</html>
